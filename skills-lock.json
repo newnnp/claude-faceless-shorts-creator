@@ -42,6 +42,13 @@
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
+    "storytelling-and-narrative": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f06207b9ad8c60a9fed1309e39a333b0723c782b8c4c3ffb52252084363cc1b8",
+      "skillPath": "skills/storytelling-and-narrative/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
     "ui-styling": {
       "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
       "computedHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0",
