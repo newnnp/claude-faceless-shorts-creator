@@ -1,5 +1,12 @@
 {
   "skills": {
+    "adaptation": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "2941c651a99c8f33e3f9cc80bb1038d14f96a699a0f007cec66ce2933cf97cec",
+      "skillPath": "skills/adaptation/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
     "banner-design": {
       "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
       "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
@@ -12,6 +19,20 @@
       "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
       "skillPath": ".claude/skills/brand/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "chapter-writing": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "948499b8a6dc67d11ce894d8fdd4e836f9bc3b1fd53b63250057d7fdf85a8ec0",
+      "skillPath": "skills/chapter-writing/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "character-management": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "136ee1a9cc667218dccd8c5de18f2d78c0896a8c622c11e25c0f82c4d56231b5",
+      "skillPath": "skills/character-management/SKILL.md",
+      "source": "danjdewhurst/story-skills",
       "sourceType": "github"
     },
     "design": {
@@ -35,6 +56,104 @@
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github"
     },
+    "discovery-drafting": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "65d2c7f57b438dfdaf9d9fd06eaa901e0350a22e01e64a40a2507eb8079c3de7",
+      "skillPath": "skills/discovery-drafting/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "editorial-review": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "bd23476af17a6ba530483ce61cd5ed4e9550edb50487ff3227748f3f647621cf",
+      "skillPath": "skills/editorial-review/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "feedback-triage": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "08cc17656aa644dcb86f65f40622798331bd0946b8c4f66c47bab43820a7a260",
+      "skillPath": "skills/feedback-triage/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "genre-craft": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "ca42f094599d22c3956d41e58e1d96f70504da960a970d3df3da4a6b6b8f1587",
+      "skillPath": "skills/genre-craft/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "interactive-fiction": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "2874a89fe0d1bd5b4e0d23260550f2fdd1090de96e3e15d614b44c3e2421ef85",
+      "skillPath": "skills/interactive-fiction/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "line-editing": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "083ab1e7db9aaf55e99a150f135f02740af4f4a39af477ea388a9ad0c83b2b09",
+      "skillPath": "skills/line-editing/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "plot-structure": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "d7f15ab7db01465d87e4298c1e2cdd5b43bf82cd59213873a4a9f9f1b9f551d4",
+      "skillPath": "skills/plot-structure/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "premise-workshop": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "76591a0ca6dc05bddfabd0bad43df903a5a3179f2fc1aa1bff83f9b448e2276a",
+      "skillPath": "skills/premise-workshop/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "publishing": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "5e47b1d381e4609d66d2ce2e7db7e296c32f41d15c617d891079fc9f30bdf957",
+      "skillPath": "skills/publishing/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "reader-panel": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "87a7954db856521faf081fad3bbdea528a9103d2b409f11959fa2f35275dc5af",
+      "skillPath": "skills/reader-panel/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "research": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "3e42dc0b6754830fc399b7dab1ed26d5b4c9ce4241c8ad81d1face8ad8ab7a65",
+      "skillPath": "skills/research/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "revision-continuity": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "44180ef1b63d5528dc1f00af394935d0f83b76365a5765cc502825baaf5426d8",
+      "skillPath": "skills/revision-continuity/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "scene-craft": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "c37fc14637c9572540e8746e509df26f57682b4b81b9679b8cd429114d117119",
+      "skillPath": "skills/scene-craft/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "series-continuity": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "a5b6599e2a80a591426cbde7fe4623e8bc0368ab99ade70b142a20142dbcc66c",
+      "skillPath": "skills/series-continuity/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
     "slides": {
       "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
       "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
@@ -42,11 +161,39 @@
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
+    "story-init": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "18cf40e2690167e4066e412b91cb1db5960542de5fe7e2dec97c82355d194c1e",
+      "skillPath": "skills/story-init/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "story-maintenance": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "589bdeaedcc0a2180a672c9b7647d7bfc6f4464e8542c5096c0d1d160fbc1434",
+      "skillPath": "skills/story-maintenance/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
     "storytelling-and-narrative": {
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
       "computedHash": "f06207b9ad8c60a9fed1309e39a333b0723c782b8c4c3ffb52252084363cc1b8",
       "skillPath": "skills/storytelling-and-narrative/SKILL.md",
       "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "submission": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "79c6f6eaf1cacf1d7da54a772e3fffa668f04fc89c99e7a90eb025618af31bcb",
+      "skillPath": "skills/submission/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "theme-craft": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "38d0af6e26fc98262255c733a6e5718cf9869028e49ce6f455d9a141f43d8509",
+      "skillPath": "skills/theme-craft/SKILL.md",
+      "source": "danjdewhurst/story-skills",
       "sourceType": "github"
     },
     "ui-styling": {
@@ -61,6 +208,27 @@
       "computedHash": "8d403d1d53310c6d3066e2395a1a2598c83855cafc6f3b61d56308bfb6d30e0e",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "verse-craft": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "5ad185f887d7a19d92169abf7bd1d35b05cfa1d14810084043e2e35800248e23",
+      "skillPath": "skills/verse-craft/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "voice-style": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "91137211ea5412378046d44d2503633e1cbf4dcac3336e6f8127e99111d55186",
+      "skillPath": "skills/voice-style/SKILL.md",
+      "source": "danjdewhurst/story-skills",
+      "sourceType": "github"
+    },
+    "worldbuilding": {
+      "commit": "929d6a598de2d9ca9ae30bf85051b78a31d0a81b",
+      "computedHash": "21df58618f4b83e38d8d52698cbd734deb1152fade5989f9f84e5836cd123123",
+      "skillPath": "skills/worldbuilding/SKILL.md",
+      "source": "danjdewhurst/story-skills",
       "sourceType": "github"
     }
   },
