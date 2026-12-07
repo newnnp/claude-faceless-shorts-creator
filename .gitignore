@@ -25,3 +25,8 @@ ai-shorts/*/bakeoff/*.mp4
 
 # local editor config
 .vscode/
+
+# The Axis renderer: regenerable renders (the storyboard sheet is kept for review)
+output/*/scenes/
+output/*/stills/
+output/**/*.mp4

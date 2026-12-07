@@ -23,7 +23,37 @@
       "onscreen": "3 FEATURES. REAL TIME SAVED.",
       "visual": "STATEMENT",
       "data": {
-        "count": 3
+        "kicker": "HOOK",
+        "lines": [
+          {
+            "text": "3",
+            "style": "red_block",
+            "size": 200,
+            "cue": "3"
+          },
+          {
+            "text": "FEATURES.",
+            "cue": "features"
+          },
+          {
+            "text": "REAL TIME",
+            "cue": "save"
+          },
+          {
+            "text": "SAVED.",
+            "cue": "time"
+          }
+        ],
+        "tags": [
+          {
+            "text": "SUBJECT // CLAUDE",
+            "cue": "claude"
+          },
+          {
+            "text": "GOAL // TIME SAVED",
+            "cue": "save"
+          }
+        ]
       }
     },
     {
@@ -34,11 +64,31 @@
       "onscreen": "QUERY → ANSWER → DEAD END",
       "visual": "FLOW_MAP",
       "data": {
+        "kicker": "THE PROBLEM",
+        "layout": "chain",
+        "title": [
+          "QUERY → ANSWER",
+          "→ DEAD END"
+        ],
         "nodes": [
-          "QUESTION",
-          "ANSWER",
-          "MOVE ON"
-        ]
+          {
+            "label": "QUESTION",
+            "cue": "question"
+          },
+          {
+            "label": "ANSWER",
+            "cue": "answer"
+          },
+          {
+            "label": "MOVE ON",
+            "cue": "move"
+          }
+        ],
+        "terminal": {
+          "label": "DEAD END",
+          "tag": "RESULTS // NONE",
+          "cue": "results"
+        }
       }
     },
     {
@@ -49,9 +99,33 @@
       "onscreen": "01 // PROJECTS",
       "visual": "STATEMENT",
       "data": {
+        "kicker": "FEATURE 01",
+        "lines": [
+          {
+            "text": "01",
+            "style": "red_block",
+            "size": 200,
+            "cue": "first"
+          },
+          {
+            "text": "PROJECTS",
+            "size": 160,
+            "cue": "projects"
+          }
+        ],
         "tags": [
-          "FILES // UPLOADED ONCE",
-          "CONTEXT // EVERY CHAT"
+          {
+            "text": "FILES // UPLOADED ONCE",
+            "cue": "upload"
+          },
+          {
+            "text": "CONTEXT // EVERY CHAT",
+            "cue": "every"
+          },
+          {
+            "text": "REPASTING // 0",
+            "cue": "repasting"
+          }
         ]
       }
     },
@@ -63,18 +137,35 @@
       "onscreen": "WORKFLOW TIME // HALVED",
       "visual": "BAR_COMPARE",
       "data": {
+        "kicker": "FEATURE 01 // IMPACT",
+        "title": [
+          "WORKFLOW TIME",
+          "// HALVED"
+        ],
         "bars": [
           {
-            "label": "BEFORE",
-            "value": 1.0
+            "label": "BEFORE // WORKFLOW TIME",
+            "value": 1.0,
+            "value_label": "100%",
+            "cue": "brand"
           },
           {
             "label": "WITH PROJECTS",
-            "value": 0.5
+            "value": 0.5,
+            "value_label": "50%",
+            "ghost_of": 1.0,
+            "ghost_label": "−50%",
+            "cue": "user"
           }
         ],
-        "unit": "relative",
-        "note": "single-user anecdote"
+        "key": {
+          "text": "½",
+          "cue": "half",
+          "tags": [
+            "CUT // IN HALF",
+            "SOURCE // 1 USER"
+          ]
+        }
       }
     },
     {
@@ -85,19 +176,29 @@
       "onscreen": "02 // LONG CONTEXT",
       "visual": "COUNTER",
       "data": {
+        "kicker": "FEATURE 02",
+        "title": [
+          "02 // LONG",
+          "CONTEXT"
+        ],
         "counter": 200000,
+        "counter_cue": "200,000",
+        "counter_label": "TOKENS // ONE CONVERSATION",
         "ledger": [
           [
             "TOKENS",
+            "200,000",
             "200,000"
           ],
           [
             "PAGES",
-            "~500"
+            "~500",
+            "roughly"
           ],
           [
             "CONVERSATIONS",
-            "1"
+            "1",
+            "single"
           ]
         ]
       }
@@ -110,13 +211,45 @@
       "onscreen": "ONE WINDOW // ZERO SPLITS",
       "visual": "FLOW_MAP",
       "data": {
-        "inputs": [
-          "CODEBASE",
-          "MANUSCRIPT",
-          "MEETING NOTES"
+        "kicker": "FEATURE 02 // USE",
+        "layout": "merge",
+        "title": [
+          "ONE WINDOW",
+          "// ZERO SPLITS"
         ],
-        "hub": "200K WINDOW",
-        "output": "SPECIFIC ANSWERS"
+        "inputs": [
+          {
+            "label": "CODEBASE",
+            "cue": "codebase"
+          },
+          {
+            "label": "MANUSCRIPT",
+            "cue": "manuscript"
+          },
+          {
+            "label": "MEETING NOTES",
+            "cue": "meeting"
+          }
+        ],
+        "hub": {
+          "label": "200K WINDOW",
+          "sub": "TOKENS // 200,000",
+          "cue": "ask"
+        },
+        "output": {
+          "label": "SPECIFIC ANSWERS",
+          "cue": "remembers"
+        },
+        "tags": [
+          {
+            "text": "SPLITS // 0",
+            "cue": "splitting"
+          },
+          {
+            "text": "THREAD // INTACT",
+            "cue": "thread"
+          }
+        ]
       }
     },
     {
@@ -127,9 +260,29 @@
       "onscreen": "03 // API ACCESS",
       "visual": "STATEMENT",
       "data": {
+        "kicker": "FEATURE 03",
+        "lines": [
+          {
+            "text": "03",
+            "style": "red_block",
+            "size": 200,
+            "cue": "third"
+          },
+          {
+            "text": "API ACCESS",
+            "size": 150,
+            "cue": "api"
+          }
+        ],
         "tags": [
-          "AWS",
-          "GOOGLE CLOUD"
+          {
+            "text": "CHANNEL // CLOUD MARKETPLACES",
+            "cue": "cloud"
+          },
+          {
+            "text": "USERS // POWER USERS",
+            "cue": "power"
+          }
         ]
       }
     },
@@ -141,19 +294,32 @@
       "onscreen": "REVENUE // VIA CLOUD",
       "visual": "WATERFALL",
       "data": {
-        "total_label": "CLAUDE REVENUE",
+        "kicker": "FEATURE 03 // MONEY",
+        "title": [
+          "REVENUE",
+          "// VIA CLOUD"
+        ],
+        "total_label": "CLAUDE REVENUE // 100%",
+        "split_cue": "nearly",
         "layers": [
           {
-            "label": "DIRECT / OTHER",
-            "share": 0.5
+            "label": "OTHER CHANNELS",
+            "share": 0.5,
+            "dim": "~50%"
           }
         ],
         "remainder": {
           "label": "AWS + GOOGLE CLOUD",
           "share": 0.5,
-          "display": "~½"
+          "dim": "~50%",
+          "display": "~½",
+          "tag": "SHARE // NEARLY HALF",
+          "cue": "aws"
         },
-        "note": "'nearly half' — exact share TBC"
+        "tags": [
+          "BUYERS // ENTERPRISES",
+          "BUILDING // CUSTOM TOOLS"
+        ]
       }
     },
     {
@@ -164,17 +330,33 @@
       "onscreen": "WHERE THE LEVERAGE IS",
       "visual": "BAR_COMPARE",
       "data": {
+        "kicker": "FEATURE 03 // LEVERAGE",
+        "title": [
+          "WHERE THE",
+          "LEVERAGE IS"
+        ],
         "bars": [
           {
-            "label": "CHATBOT",
-            "value": 1
+            "label": "STANDARD CHATBOT",
+            "value": 1,
+            "value_label": "1×",
+            "cue": "standard"
           },
           {
             "label": "CODING AGENTS",
-            "value": 20
+            "value": 20,
+            "value_label": "20×",
+            "cue": "coding"
           }
         ],
-        "unit": "x usage"
+        "key": {
+          "text": "20×",
+          "cue": "20",
+          "tags": [
+            "UNIT // USAGE",
+            "BASE // CHATBOT = 1×"
+          ]
+        }
       }
     },
     {
@@ -184,7 +366,33 @@
       "voiceover": "Stop asking Claude one-off questions. Start building systems around it.",
       "onscreen": "QUESTIONS → SYSTEMS",
       "visual": "STATEMENT",
-      "data": {}
+      "data": {
+        "kicker": "THE SHIFT",
+        "lines": [
+          {
+            "text": "QUESTIONS",
+            "style": "grey_strike",
+            "size": 150,
+            "cue": "stop"
+          },
+          {
+            "text": "SYSTEMS",
+            "style": "red_block",
+            "size": 150,
+            "cue": "building"
+          }
+        ],
+        "tags": [
+          {
+            "text": "FROM // ONE-OFF",
+            "cue": "one-off"
+          },
+          {
+            "text": "TO // BUILT AROUND IT",
+            "cue": "around"
+          }
+        ]
+      }
     },
     {
       "id": 11,
@@ -194,10 +402,31 @@
       "onscreen": "THE SYSTEM // 3 STEPS",
       "visual": "TIMELINE",
       "data": {
-        "steps": [
-          "01 // UPLOAD CONTEXT",
-          "02 // FEED DOCUMENTS",
-          "03 // AUTOMATE REPEATS"
+        "kicker": "THE SYSTEM",
+        "title": [
+          "THE SYSTEM",
+          "// 3 STEPS"
+        ],
+        "events": [
+          {
+            "tick": "01",
+            "label": "UPLOAD CONTEXT",
+            "tag": "ONCE",
+            "cue": "upload"
+          },
+          {
+            "tick": "02",
+            "label": "FEED DOCUMENTS",
+            "tag": "REAL DOCS",
+            "cue": "feed"
+          },
+          {
+            "tick": "03",
+            "label": "AUTOMATE REPEATS",
+            "tag": "REPEATED",
+            "cue": "automate",
+            "key": true
+          }
         ]
       }
     },
@@ -208,7 +437,25 @@
       "voiceover": "That's the difference between using AI and actually saving time with it.",
       "onscreen": "USING AI ≠ SAVING TIME",
       "visual": "STATEMENT",
-      "data": {}
+      "data": {
+        "kicker": "PAYOFF",
+        "lines": [
+          {
+            "text": "USING AI",
+            "cue": "using"
+          },
+          {
+            "text": "≠",
+            "style": "red",
+            "size": 180,
+            "cue": "actually"
+          },
+          {
+            "text": "SAVING TIME",
+            "cue": "saving"
+          }
+        ]
+      }
     },
     {
       "id": 13,
