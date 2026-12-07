@@ -16,7 +16,7 @@ npm run build     # static site in dist/ (relative paths: host anywhere)
 |---|---|
 | Name, wordmark, email, socials, every headline and paragraph | `src/content.ts` |
 | Project images | `media` fields in `src/content.ts` — `img('name', 'alt text')` loads `public/images/name.webp` (the LO Origins sculptures live there, resized to 1400px WebP) |
-| Plates index | `plates` in `src/content.ts` — two groups of nine; each plate opens large in a lightbox |
+| Plates index | `plates` in `src/content.ts` — Wildlife and Kintsugi groups; each plate opens large in a lightbox |
 | Spread layouts (one component per page) | `src/spreads/Spreads.tsx` + `src/styles/pages.css` |
 | Cover design | `Cover` in `src/spreads/Spreads.tsx`, `.cover*` in `src/styles/book.css` |
 

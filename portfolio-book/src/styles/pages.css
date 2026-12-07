@@ -916,3 +916,52 @@
 .book--single .p1r {
   padding-bottom: 4cqi;
 }
+
+/* short plate pages: one large plate on top, the rest below */
+.plates--n3 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1.35fr 1fr;
+}
+.plates--n3 li:first-child {
+  grid-column: 1 / -1;
+}
+.plates--n2 {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, 1fr);
+}
+.plates--n2 .plate__img img,
+.plates--n3 .plate__img img {
+  object-fit: contain;
+}
+
+/* opening spread: the whole sculpture floats across the gutter above the text */
+.p2-hero .media__frame {
+  top: 0;
+  height: 64%;
+}
+.p2-hero img {
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+}
+.p2r__img.p2-hero {
+  clip-path: none;
+}
+.p2r__row .stat__v {
+  color: #b8924a;
+}
+/* single-page mode: the whole sculpture on the left page, the text gets the right page */
+.book--single .p2-hero.media--half .media__frame {
+  width: 100%;
+  left: 0;
+  top: 14%;
+  height: 52%;
+}
+.book--single .p2r__img.p2-hero {
+  display: none;
+}
+.book--single .p2r__text {
+  top: 0;
+  height: 100%;
+  padding-top: 16cqi;
+}

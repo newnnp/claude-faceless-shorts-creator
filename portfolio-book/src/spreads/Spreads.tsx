@@ -1,4 +1,4 @@
-/* The six double-page spreads. Each spread is art-directed on its own;
+/* The double-page spreads. Each spread is art-directed on its own;
    all words and images come from ../content.ts. */
 import type { ReactNode } from 'react';
 import { about, intro, plates, projects, site, type Plate } from '../content';
@@ -35,9 +35,11 @@ function IntroLeft() {
 function IntroRight() {
   const { goToSpread } = useNav();
   const entries = [
-    ...projects.map((p, i) => ({ n: String(i + 1).padStart(2, '0'), title: p.title, kicker: p.kicker, spread: i + 2 })),
-    { n: '05', title: 'Plates', kicker: 'The full index of works', spread: 6 },
-    { n: '06', title: 'About & commissions', kicker: 'The studio behind the mark', spread: 7 },
+    { n: '01', title: projects[0].title, kicker: projects[0].kicker, spread: 2 },
+    { n: '02', title: projects[1].title, kicker: projects[1].kicker, spread: 3 },
+    { n: '03', title: 'Plates', kicker: 'More from Wildlife and Kintsugi', spread: 4 },
+    { n: '04', title: projects[2].title, kicker: projects[2].kicker, spread: 5 },
+    { n: '05', title: 'About & commissions', kicker: 'The studio behind the mark', spread: 6 },
   ];
   return (
     <Page tone="cream" side="right" folio={folio(1, 'right')} running="Contents">
@@ -63,11 +65,11 @@ function IntroRight() {
   );
 }
 
-/* ---------- 2 · Project one: dark product spread ----------------------------- */
+/* ---------- 5 · Milestones: dark product spread ----------------------------- */
 function P1Left() {
-  const p = projects[0];
+  const p = projects[2];
   return (
-    <Page tone="black" side="left" folio={folio(2, 'left')} running={`01 — ${p.title}`}>
+    <Page tone="black" side="left" folio={folio(5, 'left')} running={`04 — ${p.title}`}>
       <div className="p1l">
         <h2 className="p1l__title">
           {p.headline
@@ -88,9 +90,9 @@ function P1Left() {
 }
 
 function P1Right() {
-  const p = projects[0];
+  const p = projects[2];
   return (
-    <Page tone="black" side="right" folio={folio(2, 'right')} running={p.kicker}>
+    <Page tone="black" side="right" folio={folio(5, 'right')} running={p.kicker}>
       <div className="p1r">
         <div className="p1r__top">
           <p className="small">{p.body[0]}</p>
@@ -122,14 +124,14 @@ function P1Right() {
   );
 }
 
-/* ---------- 3 · Project two: full-bleed identity across the gutter ----------- */
+/* ---------- 2 · Opening: Snow Leopard, full-bleed identity across the gutter ----------- */
 function P2Left() {
-  const p = projects[1];
+  const p = projects[0];
   return (
-    <Page tone="blue" side="left" bleed folio={folio(3, 'left')} running={`02 — ${p.title}`}>
-      <Media media={p.media.hero} half="left" className="fill" />
+    <Page tone="black" side="left" bleed folio={folio(2, 'left')} running={`01 — ${p.title}`}>
+      <Media media={p.media.hero} half="left" className="fill p2-hero" />
       <div className="p2l">
-        <span className="bignum display">02</span>
+        <span className="bignum display">01</span>
         <p className="eyebrow eyebrow--light">{p.kicker}</p>
       </div>
     </Page>
@@ -137,11 +139,11 @@ function P2Left() {
 }
 
 function P2Right() {
-  const p = projects[1];
+  const p = projects[0];
   return (
-    <Page tone="cream" side="right" bleed folio={folio(3, 'right')} running={p.client}>
+    <Page tone="black" side="right" bleed folio={folio(2, 'right')} running={p.client}>
       <div className="p2r">
-        <Media media={p.media.hero} half="right" className="p2r__img" />
+        <Media media={p.media.hero} half="right" className="p2r__img p2-hero" />
         <div className="p2r__text">
           <h2 className="p2r__title display">{p.headline}</h2>
           <div className="cols">
@@ -155,7 +157,7 @@ function P2Right() {
                 <span className="stat__l">{s.label}</span>
               </div>
             ))}
-            <ExtLink href={p.link.href} className="btn-link">
+            <ExtLink href={p.link.href} className="btn-link btn-link--light">
               {p.link.label}
             </ExtLink>
           </div>
@@ -165,14 +167,14 @@ function P2Right() {
   );
 }
 
-/* ---------- 4 · Project three: editorial text page + photograph -------------- */
+/* ---------- 3 · Kintsugi: editorial text page + photograph -------------- */
 function P3Left() {
-  const p = projects[2];
+  const p = projects[1];
   return (
-    <Page tone="cream" side="left" folio={folio(4, 'left')} running={`03 — ${p.title}`}>
+    <Page tone="cream" side="left" folio={folio(3, 'left')} running={`02 — ${p.title}`}>
       <div className="p3l">
         <div className="p3l__head">
-          <span className="p3l__num display">03</span>
+          <span className="p3l__num display">02</span>
           <div>
             <p className="eyebrow">
               {p.kicker} · {p.year}
@@ -204,13 +206,13 @@ function P3Left() {
 }
 
 function P3Right() {
-  const p = projects[2];
+  const p = projects[1];
   return (
-    <Page tone="black" side="right" bleed folio={folio(4, 'right')} running={p.client}>
+    <Page tone="black" side="right" bleed folio={folio(3, 'right')} running={p.client}>
       <Media media={p.media.hero} className="fill p3r__img" />
       <div className="p3r__caption">
         <p>
-          <em className="display">Fig. 3</em> — {p.summary}
+          <em className="display">Fig. 2</em> — {p.summary}
         </p>
         <ExtLink href={p.link.href} className="btn-link btn-link--light">
           {p.link.label}
@@ -220,52 +222,11 @@ function P3Right() {
   );
 }
 
-/* ---------- 5 · Project four: blue poster + typographic numbers -------------- */
-function P4Left() {
-  const p = projects[3];
-  return (
-    <Page tone="blue" side="left" folio={folio(5, 'left')} running={`04 — ${p.title}`}>
-      <div className="p4l">
-        <p className="eyebrow eyebrow--light">
-          {p.kicker} · {p.client}
-        </p>
-        <h2 className="p4l__title">{p.headline}</h2>
-        <Media media={p.media.hero} className="p4l__img" />
-      </div>
-    </Page>
-  );
-}
-
-function P4Right() {
-  const p = projects[3];
-  return (
-    <Page tone="black" side="right" folio={folio(5, 'right')} running={p.role}>
-      <div className="p4r">
-        <div className="p4r__stats">
-          {p.stats.map((s) => (
-            <div key={s.label} className="p4r__stat">
-              <span className="display">{s.value}</span>
-              <span className="stat__l">{s.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="p4r__foot">
-          <p className="small">{p.summary}</p>
-          <p className="small muted">{p.body[0]}</p>
-          <ExtLink href={p.link.href} className="btn-link btn-link--blue">
-            {p.link.label}
-          </ExtLink>
-        </div>
-      </div>
-    </Page>
-  );
-}
-
-/* ---------- 6 · Plates: the index of works --------------------------------- */
+/* ---------- 4 · Plates: more works from two chapters --------------------------------- */
 function PlateGrid({ items, start }: { items: Plate[]; start: number }) {
   const { openPlate } = useNav();
   return (
-    <ol className="plates" start={start}>
+    <ol className={`plates plates--n${items.length}`} start={start}>
       {items.map((p, i) => (
         <li key={p.title}>
           <button type="button" className="plate" data-no-turn onClick={() => openPlate(p)} aria-label={`${p.title}, view large`}>
@@ -282,15 +243,15 @@ function PlateGrid({ items, start }: { items: Plate[]; start: number }) {
 
 function PlatesLeft() {
   return (
-    <Page tone="black" side="left" folio={folio(6, 'left')} running="Plates — Night studio">
+    <Page tone="black" side="left" folio={folio(4, 'left')} running="03 — Plates · Wildlife">
       <div className="plates-page">
         <header className="plates-page__head">
           <h2 className="plates-page__title display">
-            Plates <em>I–IX</em>
+            Plates <em>I–III</em>
           </h2>
-          <p className="eyebrow">In the night studio</p>
+          <p className="eyebrow">Wildlife</p>
         </header>
-        <PlateGrid items={plates.studio} start={1} />
+        <PlateGrid items={plates.wildlife} start={1} />
       </div>
     </Page>
   );
@@ -298,24 +259,24 @@ function PlatesLeft() {
 
 function PlatesRight() {
   return (
-    <Page tone="cream" side="right" folio={folio(6, 'right')} running="Plates — Gallery">
+    <Page tone="black" side="right" folio={folio(4, 'right')} running="Plates · Kintsugi">
       <div className="plates-page">
         <header className="plates-page__head">
           <h2 className="plates-page__title display">
-            Plates <em>X–XVIII</em>
+            Plates <em>IV–V</em>
           </h2>
-          <p className="eyebrow">On the gallery floor</p>
+          <p className="eyebrow">Kintsugi</p>
         </header>
-        <PlateGrid items={plates.gallery} start={10} />
+        <PlateGrid items={plates.kintsugi} start={4} />
       </div>
     </Page>
   );
 }
 
-/* ---------- 7 · About & contact ------------------------------------------- */
+/* ---------- 6 · About & contact ------------------------------------------- */
 function AboutLeft() {
   return (
-    <Page tone="black" side="left" folio={folio(7, 'left')} running={about.headline}>
+    <Page tone="black" side="left" folio={folio(6, 'left')} running={about.headline}>
       <div className="abl">
         <Media media={about.portrait} className="abl__img" />
         <div className="abl__text">
@@ -346,7 +307,7 @@ function AboutLeft() {
 
 function AboutRight() {
   return (
-    <Page tone="cream" side="right" folio={folio(7, 'right')} running="Commissions">
+    <Page tone="cream" side="right" folio={folio(6, 'right')} running="Commissions">
       <div className="abr">
         <h2 className="abr__title display">{about.contactHeadline}</h2>
         <p className="lede lede--dark">{about.contactText}</p>
@@ -376,11 +337,10 @@ function AboutRight() {
 
 export const SPREADS: SpreadDef[] = [
   { id: 'intro', title: 'Introduction', left: <IntroLeft />, right: <IntroRight /> },
-  { id: 'p1', title: projects[0].title, left: <P1Left />, right: <P1Right /> },
-  { id: 'p2', title: projects[1].title, left: <P2Left />, right: <P2Right /> },
-  { id: 'p3', title: projects[2].title, left: <P3Left />, right: <P3Right /> },
-  { id: 'p4', title: projects[3].title, left: <P4Left />, right: <P4Right /> },
+  { id: 'p0', title: projects[0].title, left: <P2Left />, right: <P2Right /> },
+  { id: 'p1', title: projects[1].title, left: <P3Left />, right: <P3Right /> },
   { id: 'plates', title: 'Plates', left: <PlatesLeft />, right: <PlatesRight /> },
+  { id: 'p2', title: projects[2].title, left: <P1Left />, right: <P1Right /> },
   { id: 'about', title: 'About & commissions', left: <AboutLeft />, right: <AboutRight /> },
 ];
 

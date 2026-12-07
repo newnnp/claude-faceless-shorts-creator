@@ -1,6 +1,9 @@
 /* Accessible alternative: the whole book as one plain, scrollable document. */
 import { useEffect, useRef } from 'react';
 import { about, intro, plates, projects, site, type Media } from './content';
+import { SPREADS } from './spreads/Spreads';
+
+const spreadOf = (id: string) => SPREADS.findIndex((s) => s.id === id) + 1;
 
 const alt = (m?: Media) => m?.alt;
 
@@ -49,7 +52,7 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
               </li>
             ))}
             <li>
-              <a href="#r-plates">Plates — the index of works</a>
+              <a href="#r-plates">Plates — more from Wildlife and Kintsugi</a>
             </li>
             <li>
               <a href="#r-about">About &amp; commissions</a>
@@ -90,7 +93,7 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
                 {p.link.label} (opens in a new tab)
               </a>{' '}
               ·{' '}
-              <button type="button" className="linklike" onClick={() => onJump(i + 2)}>
+              <button type="button" className="linklike" onClick={() => onJump(spreadOf(`p${i}`))}>
                 Show this spread in the book
               </button>
             </p>
@@ -102,14 +105,14 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
             Plates
           </h2>
           <ol>
-            {[...plates.studio, ...plates.gallery].map((p) => (
+            {[...plates.wildlife, ...plates.kintsugi].map((p) => (
               <li key={p.title}>
                 <strong>{p.title}</strong> — {p.note}. {p.media.alt}
               </li>
             ))}
           </ol>
           <p>
-            <button type="button" className="linklike" onClick={() => onJump(6)}>
+            <button type="button" className="linklike" onClick={() => onJump(spreadOf('plates'))}>
               Show the plates in the book
             </button>
           </p>
