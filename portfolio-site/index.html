@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LO Origins Selected Works</title>
+<meta name="claude:search" content="A scrolling portfolio website for LO Origins, a studio making faceted animal sculptures and collectible trophies. Visitors scroll through ten works in three chapters: Wildlife, Kintsugi and Milestones, then reach a commissions section. Dark gallery look with ivory text and gold accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark gallery wall. Each work is a lit object on black, text sits beside it in a 12-col grid. */
+:root {
+  color-scheme: dark;
+  --wall: #0d0d0e;
+  --panel: #151516;
+  --ivory: #ece6da;
+  --muted: #9a958b;
+  --gold: #d2b271;
+  --line: rgba(236, 230, 218, 0.14);
+  --display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --body: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter: clamp(18px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ivory);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+em { font-style: italic; color: var(--gold); }
+.eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(13, 13, 14, 0.82);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 22px; }
+.brand svg { width: 22px; height: 25px; color: var(--gold); }
+.nav ul { display: flex; gap: clamp(14px, 2.4vw, 34px); list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.nav li a { text-decoration: none; color: var(--muted); }
+.nav li a:hover { color: var(--ivory); }
+.nav .cta { color: var(--wall); background: var(--gold); padding: 8px 16px; border-radius: 999px; font-weight: 500; }
+.nav .cta:hover { color: var(--wall); background: var(--ivory); }
+@media (max-width: 720px) { .nav li:not(:last-child) { display: none; } }
+
+/* hero */
+.hero { padding: clamp(40px, 7vw, 96px) 0 0; }
+.hero h1 { font-size: clamp(52px, 10.5vw, 168px); }
+.hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: clamp(20px, 3vw, 40px); }
+.hero__row p { max-width: 46ch; color: var(--muted); }
+.hero__img { margin: clamp(-20px, -3vw, -60px) auto 0; max-width: 1120px; }
+.hero__img img { width: 100%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%); }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 44px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; }
+dl { margin: 0; }
+
+/* chapters */
+.chapter { padding: clamp(72px, 11vw, 168px) 0 0; scroll-margin-top: 40px; }
+.chapter__head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: clamp(16px, 3vw, 40px); padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.num { font-family: var(--display); font-size: clamp(72px, 12vw, 180px); line-height: 0.78; color: var(--gold); }
+.chapter__head h2 { font-size: clamp(34px, 5.4vw, 76px); margin-top: 10px; }
+.piece { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 56px); }
+.piece__img { grid-column: 1 / span 7; background: #070707; }
+.piece__img img { width: 100%; }
+.piece__text { grid-column: 8 / -1; display: grid; gap: 20px; }
+.piece--flip .piece__img { grid-column: 6 / -1; order: 2; }
+.piece--flip .piece__text { grid-column: 1 / span 5; }
+.piece__text h3 { font-size: clamp(28px, 3.2vw, 44px); }
+.piece__text p { color: #c9c3b7; max-width: 52ch; }
+blockquote { margin: 0; padding-left: 18px; border-left: 2px solid var(--gold); font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; }
+blockquote cite { display: block; margin-top: 10px; font-family: var(--body); font-style: normal; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 36px; padding-top: 18px; border-top: 1px solid var(--line); }
+.stats div { display: grid; }
+.stats strong { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.btn { justify-self: start; display: inline-block; padding: 11px 20px; border: 1px solid var(--ivory); border-radius: 999px; text-decoration: none; font-size: 14px; }
+.btn:hover { background: var(--ivory); color: var(--wall); }
+@media (max-width: 860px) {
+  .piece__img, .piece__text, .piece--flip .piece__img, .piece--flip .piece__text { grid-column: 1 / -1; order: 0; }
+}
+
+/* plates */
+.plates { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(28px, 4vw, 56px); }
+.plate { margin: 0; display: grid; gap: 10px; align-content: start; }
+.plate img { width: 100%; height: 100%; object-fit: cover; background: #070707; }
+.plate--tall { grid-column: span 2; }
+.plate--tall .plate__frame { aspect-ratio: 3 / 4; }
+.plate--wide { grid-column: span 3; }
+.plate--wide .plate__frame { aspect-ratio: 3 / 2; }
+.plates--k .plate--tall { grid-column: span 2; }
+.plates--k .plate--wide { grid-column: span 4; }
+.plates--k { align-items: end; }
+.plate__frame { overflow: hidden; }
+.plate__frame img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.plate:hover .plate__frame img { transform: scale(1.04); }
+figcaption { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+figcaption span:last-child { color: var(--muted); text-align: right; }
+.plates--w .plate--tall { grid-row: span 2; grid-column: span 3; }
+.plates--w .plate--tall .plate__frame { aspect-ratio: auto; height: 100%; }
+@media (max-width: 720px) {
+  .plates { grid-template-columns: 1fr; }
+  .plates .plate { grid-column: auto !important; grid-row: auto !important; }
+  .plates--w .plate--tall .plate__frame { aspect-ratio: 3 / 4; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .plate__frame img { transition: none; } }
+
+/* milestones */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); margin-top: clamp(28px, 4vw, 56px); }
+.duo .plate__frame { aspect-ratio: 3 / 4; }
+.duo__text { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.duo__text p { color: #c9c3b7; max-width: 56ch; }
+.duo__text > div { display: grid; gap: 20px; }
+@media (max-width: 720px) { .duo, .duo__text { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { margin-top: clamp(72px, 11vw, 168px); background: var(--panel); border-top: 1px solid var(--line); scroll-margin-top: 40px; }
+.contact .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); padding-top: clamp(48px, 7vw, 104px); padding-bottom: clamp(48px, 7vw, 104px); align-items: center; }
+.contact h2 { font-size: clamp(40px, 6vw, 88px); }
+.contact__text { display: grid; gap: 22px; }
+.contact__text p { color: #c9c3b7; max-width: 50ch; }
+.mail { font-family: var(--display); font-size: clamp(26px, 3.4vw, 44px); color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.status { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+@media (max-width: 860px) { .contact .wrap { grid-template-columns: 1fr; } .contact__img { max-width: 420px; } }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; padding-bottom: 28px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="LO Origins, back to top">
+      <svg viewBox="0 0 100 112" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7"><path d="M50 4 94 29v54L50 108 6 83V29z"/><path d="M30 36v42h18"/><path d="M54 36h8a16 21 0 0 1 0 42h-8z"/></g></svg>
+      LO Origins
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#wildlife">Wildlife</a></li>
+        <li><a href="#kintsugi">Kintsugi</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a class="cta" href="#commission">Commission</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Selected Works, Vol. 01</p>
+      <h1>Every facet, <em>an origin story.</em></h1>
+    </div>
+    <figure class="hero__img" style="margin-bottom:0">
+      <img src="images/snow-leopard-prowl.webp" width="2200" height="1650" alt="A faceted ivory snow leopard with graphite rosettes prowling along a split black stone ledge dusted with snow, a gold LO hexagon on the stone.">
+    </figure>
+    <div class="wrap">
+      <div class="hero__row">
+        <p>LO Origins makes animals out of facets: ivory, obsidian and gold, each one set on a block of split black stone that carries the LO hexagon. This volume is a short edit of ten works in three chapters.</p>
+        <p class="eyebrow">Scroll to read</p>
+      </div>
+      <dl class="facts" style="margin-top:28px">
+        <div><dt>Palette</dt><dd>Ivory · Graphite · Gold</dd></div>
+        <div><dt>Mark</dt><dd>The LO hexagon</dd></div>
+        <div><dt>Works</dt><dd>10 in this volume</dd></div>
+        <div><dt>Years</dt><dd>2024 to 2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="chapter" id="wildlife">
+    <div class="wrap">
+      <header class="chapter__head">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <p class="eyebrow">Wildlife · 2026</p>
+          <h2>The ghost of the mountain, on the move.</h2>
+        </div>
+      </header>
+
+      <div class="duo__text">
+        <div>
+          <h3 style="font-size:clamp(28px,3.2vw,44px)">Snow Leopard</h3>
+          <p>A snow leopard prowling a ledge of split black stone, head low and eyes fixed on something only it can see.</p>
+          <p>Cut from sharp, stone-like facets in ivory with graphite rosettes, the body stretches into one long line from nose to tail tip. Every paw and the full length of the tail rest on the rock, so the whole piece is made as a single solid form.</p>
+        </div>
+        <div>
+          <div class="stats" style="border-top:0;padding-top:0">
+            <div><strong>4</strong><span>Colours</span></div>
+            <div><strong>1</strong><span>Solid piece</span></div>
+            <div><strong>0</strong><span>Fragile parts</span></div>
+          </div>
+          <a class="btn" href="mailto:hello@loorigins.com?subject=Snow%20Leopard">Enquire about this piece</a>
+        </div>
+      </div>
+
+      <div class="plates plates--w">
+        <figure class="plate plate--tall">
+          <div class="plate__frame"><img src="images/ibex-ember.webp" width="1050" height="1400" loading="lazy" alt="A red-and-gold ibex standing on a black rock."></div>
+          <figcaption><span>Ember Ibex</span><span>Red lacquer, gold</span></figcaption>
+        </figure>
+        <figure class="plate plate--wide">
+          <div class="plate__frame"><img src="images/arowana.webp" width="1400" height="933" loading="lazy" alt="A red-and-gold arowana leaping from a blue faceted wave."></div>
+          <figcaption><span>Arowana</span><span>Red and gold, sapphire wave</span></figcaption>
+        </figure>
+        <figure class="plate plate--wide">
+          <div class="plate__frame"><img src="images/hornbill.webp" width="1400" height="933" loading="lazy" alt="A black hornbill with a red and yellow casque on a branch."></div>
+          <figcaption><span>Hornbill</span><span>Black, orange casque</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="kintsugi">
+    <div class="wrap">
+      <header class="chapter__head">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow">Kintsugi · Obsidian &amp; gold · 2025</p>
+          <h2>Broken rock, mended in gold.</h2>
+        </div>
+      </header>
+
+      <div class="piece">
+        <figure class="piece__img" style="margin:0">
+          <img src="images/monkey-kintsugi.webp" width="1050" height="1400" loading="lazy" alt="Monkey King in black faceted glass outlined in gold, sitting on a black rock cracked with gold seams.">
+        </figure>
+        <div class="piece__text">
+          <h3>Monkey King</h3>
+          <blockquote>
+            “The cracks are where the light gets in, so we filled them with gold.”
+            <cite>LO Origins studio notes</cite>
+          </blockquote>
+          <p>The body is cut from black faceted glass with every edge traced in gold, so the figure looks drawn in light.</p>
+          <p>The mountain beneath is split and repaired with gold seams, after the Japanese art of kintsugi: a reminder that the cracks are part of the origin story.</p>
+          <div class="stats">
+            <div><strong>1</strong><span>Staff across the shoulders</span></div>
+            <div><strong>24k</strong><span>Gold seams</span></div>
+            <div><strong>1</strong><span>Golden peach</span></div>
+          </div>
+          <a class="btn" href="mailto:hello@loorigins.com?subject=Kintsugi">Enquire about this piece</a>
+        </div>
+      </div>
+
+      <div class="plates plates--k">
+        <figure class="plate plate--tall">
+          <div class="plate__frame"><img src="images/ram-obsidian.webp" width="1050" height="1400" loading="lazy" alt="A black faceted ram with red-and-gold horns."></div>
+          <figcaption><span>Obsidian Ram</span><span>Black glass, red horns</span></figcaption>
+        </figure>
+        <figure class="plate plate--wide">
+          <div class="plate__frame"><img src="images/pangolin.webp" width="1400" height="933" loading="lazy" alt="A standing pangolin with black and gold scales."></div>
+          <figcaption><span>Pangolin</span><span>Black and gold scales</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="milestones">
+    <div class="wrap">
+      <header class="chapter__head">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <p class="eyebrow">Milestones · Trophies &amp; commissions · 2026</p>
+          <h2>Made for a moment.</h2>
+        </div>
+      </header>
+
+      <div class="duo">
+        <figure class="plate">
+          <div class="plate__frame"><img src="images/dragon-clock.webp" width="1050" height="1400" loading="lazy" alt="A ruby-and-gold dragon coiled around a bronze Art Deco clock tower, lit in red on black."></div>
+          <figcaption><span>Dragon Clock</span><span>Ruby lacquer, brushed bronze</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="plate__frame"><img src="images/snow-leopard-summit.webp" width="1050" height="1400" loading="lazy" alt="A faceted ivory snow leopard standing on a jagged graphite peak that rises into a trophy shape, the LO Origins logo on its base."></div>
+          <figcaption><span>Snow Leopard Summit</span><span>Ivory, graphite, gold</span></figcaption>
+        </figure>
+      </div>
+      <div class="duo__text">
+        <div>
+          <p>Trophies and commissioned pieces that mark a year, a win or a beginning.</p>
+          <p>The Dragon Clock coils a ruby-and-gold dragon around an Art Deco bronze tower with a working dial. Snow Leopard Summit stands the animal on a jagged peak that rises into the shape of a trophy.</p>
+        </div>
+        <div>
+          <div class="stats" style="border-top:0;padding-top:0">
+            <div><strong>1</strong><span>Of one, made to order</span></div>
+            <div><strong>∞</strong><span>Occasions</span></div>
+          </div>
+          <a class="btn" href="mailto:hello@loorigins.com?subject=Milestone%20commission">Commission a milestone</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="commission">
+    <div class="wrap">
+      <figure class="contact__img" style="margin:0">
+        <img src="images/monkey-tree.webp" width="1050" height="1400" loading="lazy" alt="A small monkey climbing a bronze tree that grows out of a clock tower, golden leaves at the top.">
+      </figure>
+      <div class="contact__text">
+        <p class="eyebrow">About &amp; commissions</p>
+        <h2>Commission your <em>origin story.</em></h2>
+        <p>LO Origins is a sculpture studio that turns animals into faceted, gem-coloured objects. Every piece starts as a low-poly drawing and ends as a faceted figure on a split stone base that carries the LO hexagon, our mark of origin.</p>
+        <p>Tell us about the animal, the occasion and where it will live. We reply to every enquiry within two working days.</p>
+        <a class="mail" href="mailto:hello@loorigins.com">hello@loorigins.com</a>
+        <p class="status"><i aria-hidden="true"></i> Taking commissions for 2027</p>
+        <dl class="facts">
+          <div><dt>Made for</dt><dd>Collectors · Hotels · Corporate gifts · Awards</dd></div>
+          <div><dt>Every piece</dt><dd>Made to order · Signed and numbered</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LO Origins · Selected Works, Vol. 01</span>
+    <span>Faceted animal sculpture &amp; collectible trophies</span>
+  </div>
+</footer>
+
+</body>
+</html>
