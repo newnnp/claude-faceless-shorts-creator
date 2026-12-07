@@ -1,0 +1,304 @@
+/* ---------- the book in 3D ------------------------------------------------ */
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+.book > * {
+  position: absolute;
+}
+.book.is-closed {
+  cursor: pointer;
+}
+
+.book__shadow {
+  background: #000;
+  border-radius: 4px;
+  opacity: 0.9;
+  filter: blur(16px);
+  box-shadow: 0 34px 70px 10px rgba(0, 0, 0, 0.75);
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.book__shadow--left {
+  transition: none;
+}
+.book__shadow::after {
+  /* sharp contact shadow */
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #000;
+  filter: blur(2px);
+}
+
+.book__spine {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #050505, #2a2a2a 30%, #161616 55%, #050505);
+  pointer-events: none;
+}
+
+.board {
+  transform-style: preserve-3d;
+  background: #121213;
+}
+.board--back {
+  border-radius: 2px 4px 4px 2px;
+}
+.board__inner {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--grain),
+    radial-gradient(ellipse at 60% 40%, #1d1d1f, #0d0d0e);
+  border-radius: 4px 2px 2px 4px;
+}
+.pasted {
+  position: absolute;
+  overflow: hidden;
+}
+.board__edge {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background: linear-gradient(#262628, #070707);
+}
+.board__edge--cover {
+  backface-visibility: visible;
+}
+
+.block-edge {
+  transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 2.6px),
+    linear-gradient(90deg, #a8a091 0%, #d8d0c0 12%, #e2dacb 60%, #c6bead 100%);
+  transition: height 0.3s;
+  pointer-events: none;
+}
+
+.leaf {
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.face--back {
+  transform: rotateY(180deg);
+}
+.leaf--cover .face {
+  border-radius: 2px 5px 5px 2px;
+}
+.leaf--cover .face--back {
+  border-radius: 5px 2px 2px 5px;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* curled page strips (only while a paper page turns) */
+.strip {
+  position: absolute;
+  top: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+.strip__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.strip__face--back {
+  transform: rotateY(180deg);
+}
+.strip__content {
+  position: absolute;
+  top: 0;
+}
+
+.cast {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cast--right {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.28) 60%, rgba(0, 0, 0, 0));
+}
+.cast--left {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.28) 60%, rgba(0, 0, 0, 0));
+}
+
+.edge-zone {
+  top: 0;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.edge-zone--right:hover {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 70%);
+}
+.edge-zone--left:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 70%);
+}
+.edge-zone--right::after,
+.edge-zone--left::after {
+  /* a small corner tab hinting that the page can be turned */
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.edge-zone--right::after {
+  right: 0;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.25) 50%, rgba(240, 235, 225, 0.85) 56%);
+}
+.edge-zone--left::after {
+  left: 0;
+  background: linear-gradient(225deg, transparent 50%, rgba(0, 0, 0, 0.25) 50%, rgba(240, 235, 225, 0.85) 56%);
+}
+.edge-zone:hover::after {
+  opacity: 1;
+}
+
+.book__fade {
+  inset: -20px;
+  background: #0b0806;
+  transform: translateZ(80px);
+  pointer-events: none;
+  animation: book-fade 0.32s ease-out forwards;
+}
+@keyframes book-fade {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- cover --------------------------------------------------------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  color: #e6dfd2;
+  background:
+    var(--grain),
+    radial-gradient(ellipse 90% 70% at 62% 30%, #26262a, #111113 60%, #0a0a0b);
+}
+.cover::after {
+  /* cloth weave + soft sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.05), transparent 40%);
+  pointer-events: none;
+}
+.cover__hinge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9cqi;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.6) 18%, rgba(255, 255, 255, 0.05) 30%, transparent 36%, transparent 88%, rgba(0, 0, 0, 0.55)),
+    #0c0c0d;
+  z-index: 1;
+}
+.cover__body {
+  position: absolute;
+  inset: 0 0 0 9cqi;
+  display: flex;
+  flex-direction: column;
+  padding: 11cqi 10cqi 9cqi 10cqi;
+  z-index: 1;
+}
+.cover__vol {
+  margin: 0;
+  font-size: max(9px, 1.7cqi);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.cover__title {
+  margin: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+  line-height: 0.92;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.cover__title .display {
+  font-size: 12.5cqi;
+}
+.cover__title em {
+  color: #d6cfc2;
+}
+.cover__dash {
+  font-family: var(--serif);
+  font-size: 7cqi;
+  opacity: 0.6;
+  margin: 1cqi 0;
+}
+.cover__years {
+  margin: 4cqi 0 0;
+  font-size: max(10px, 1.9cqi);
+  letter-spacing: 0.24em;
+  opacity: 0.6;
+}
+.cover__rule {
+  display: block;
+  width: 16cqi;
+  height: 3px;
+  margin-top: 5cqi;
+  background: var(--blue);
+  box-shadow: 0 0 18px rgba(35, 64, 255, 0.6);
+}
+.cover__hint {
+  position: absolute;
+  right: 8cqi;
+  bottom: 7cqi;
+  margin: 0;
+  font-size: max(10px, 1.7cqi);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  animation: hint 2.6s ease-in-out infinite;
+}
+@keyframes hint {
+  50% {
+    opacity: 0.9;
+    transform: translateX(4px);
+  }
+}
+.is-reduced .cover__hint {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
