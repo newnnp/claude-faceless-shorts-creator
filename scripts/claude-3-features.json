@@ -1,0 +1,223 @@
+{
+  "slug": "claude-3-features",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": [
+    {
+      "id": 0,
+      "kind": "INTRO",
+      "duration": 2.5,
+      "voiceover": "",
+      "onscreen": "",
+      "visual": "LOGO_INTRO",
+      "data": {}
+    },
+    {
+      "id": 1,
+      "duration": 9.0,
+      "words": 20,
+      "voiceover": "These are the only 3 Claude features you need to master if you want to actually save time with AI.",
+      "onscreen": "3 FEATURES. REAL TIME SAVED.",
+      "visual": "STATEMENT",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "id": 2,
+      "duration": 10.6,
+      "words": 24,
+      "voiceover": "Most people use Claude like a search engine. They type a question, get an answer, and move on. That's why they're not seeing results.",
+      "onscreen": "QUERY → ANSWER → DEAD END",
+      "visual": "FLOW_MAP",
+      "data": {
+        "nodes": [
+          "QUESTION",
+          "ANSWER",
+          "MOVE ON"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "duration": 11.8,
+      "words": 27,
+      "voiceover": "Here's what actually works. First, Projects. This lets you upload files that Claude references every time you chat. No more repasting the same context over and over.",
+      "onscreen": "01 // PROJECTS",
+      "visual": "STATEMENT",
+      "data": {
+        "tags": [
+          "FILES // UPLOADED ONCE",
+          "CONTEXT // EVERY CHAT"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "duration": 11.0,
+      "words": 25,
+      "voiceover": "Your brand guidelines, your writing samples, your research notes. All sitting there ready. One user told me this alone cut their workflow time in half.",
+      "onscreen": "WORKFLOW TIME // HALVED",
+      "visual": "BAR_COMPARE",
+      "data": {
+        "bars": [
+          {
+            "label": "BEFORE",
+            "value": 1.0
+          },
+          {
+            "label": "WITH PROJECTS",
+            "value": 0.5
+          }
+        ],
+        "unit": "relative",
+        "note": "single-user anecdote"
+      }
+    },
+    {
+      "id": 5,
+      "duration": 8.6,
+      "words": 19,
+      "voiceover": "Second, long context windows. Claude can process up to 200,000 tokens in a single conversation. That's roughly 500 pages.",
+      "onscreen": "02 // LONG CONTEXT",
+      "visual": "COUNTER",
+      "data": {
+        "counter": 200000,
+        "ledger": [
+          [
+            "TOKENS",
+            "200,000"
+          ],
+          [
+            "PAGES",
+            "~500"
+          ],
+          [
+            "CONVERSATIONS",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "duration": 13.4,
+      "words": 31,
+      "voiceover": "You can drop an entire codebase, a full manuscript, or months of meeting notes and ask specific questions. The AI actually remembers everything. No splitting things up, no losing the thread.",
+      "onscreen": "ONE WINDOW // ZERO SPLITS",
+      "visual": "FLOW_MAP",
+      "data": {
+        "inputs": [
+          "CODEBASE",
+          "MANUSCRIPT",
+          "MEETING NOTES"
+        ],
+        "hub": "200K WINDOW",
+        "output": "SPECIFIC ANSWERS"
+      }
+    },
+    {
+      "id": 7,
+      "duration": 6.6,
+      "words": 14,
+      "voiceover": "Third, API access through cloud marketplaces. This is where the real power users live.",
+      "onscreen": "03 // API ACCESS",
+      "visual": "STATEMENT",
+      "data": {
+        "tags": [
+          "AWS",
+          "GOOGLE CLOUD"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "duration": 9.4,
+      "words": 21,
+      "voiceover": "Nearly half of Claude's revenue flows through AWS and Google Cloud because enterprises are building custom tools. They're automating entire workflows.",
+      "onscreen": "REVENUE // VIA CLOUD",
+      "visual": "WATERFALL",
+      "data": {
+        "total_label": "CLAUDE REVENUE",
+        "layers": [
+          {
+            "label": "DIRECT / OTHER",
+            "share": 0.5
+          }
+        ],
+        "remainder": {
+          "label": "AWS + GOOGLE CLOUD",
+          "share": 0.5,
+          "display": "~½"
+        },
+        "note": "'nearly half' — exact share TBC"
+      }
+    },
+    {
+      "id": 9,
+      "duration": 8.6,
+      "words": 19,
+      "voiceover": "Coding agents alone generate 20 times more usage than standard chatbot conversations. That tells you where the leverage is.",
+      "onscreen": "WHERE THE LEVERAGE IS",
+      "visual": "BAR_COMPARE",
+      "data": {
+        "bars": [
+          {
+            "label": "CHATBOT",
+            "value": 1
+          },
+          {
+            "label": "CODING AGENTS",
+            "value": 20
+          }
+        ],
+        "unit": "x usage"
+      }
+    },
+    {
+      "id": 10,
+      "duration": 5.0,
+      "words": 10,
+      "voiceover": "Stop asking Claude one-off questions. Start building systems around it.",
+      "onscreen": "QUESTIONS → SYSTEMS",
+      "visual": "STATEMENT",
+      "data": {}
+    },
+    {
+      "id": 11,
+      "duration": 6.2,
+      "words": 13,
+      "voiceover": "Upload your context once. Feed it real documents. Automate what you do repeatedly.",
+      "onscreen": "THE SYSTEM // 3 STEPS",
+      "visual": "TIMELINE",
+      "data": {
+        "steps": [
+          "01 // UPLOAD CONTEXT",
+          "02 // FEED DOCUMENTS",
+          "03 // AUTOMATE REPEATS"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "duration": 5.8,
+      "words": 12,
+      "voiceover": "That's the difference between using AI and actually saving time with it.",
+      "onscreen": "USING AI ≠ SAVING TIME",
+      "visual": "STATEMENT",
+      "data": {}
+    },
+    {
+      "id": 13,
+      "kind": "OUTRO",
+      "duration": 2.0,
+      "voiceover": "",
+      "onscreen": "AXIS // R.002",
+      "visual": "LOGO_OUTRO",
+      "data": {}
+    }
+  ]
+}
