@@ -673,7 +673,7 @@
   border-radius: 50%;
   background: var(--blue);
   margin-right: 0.4em;
-  box-shadow: 0 0 0 3px rgba(35, 64, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(143, 106, 38, 0.18);
 }
 .colophon {
   font-family: var(--serif);

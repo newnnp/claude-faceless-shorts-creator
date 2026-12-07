@@ -2,8 +2,8 @@
   --ink: #0e0e0f;
   --cream: #efe8da;
   --paper-ink: #151311;
-  --blue: #2340ff;
-  --blue-soft: #6f86ff;
+  --blue: #8f6a26; /* accent: deep gold (variable name kept from the old blue) */
+  --blue-soft: #d2b271;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
 }
