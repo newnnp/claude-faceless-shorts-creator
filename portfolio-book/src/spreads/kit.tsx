@@ -1,10 +1,11 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { ART } from '../art/Art';
-import type { Media as MediaT } from '../content';
+import type { Media as MediaT, Plate } from '../content';
 
-/** Lets page content (e.g. the contents list) navigate the book. */
-export const NavContext = createContext<{ goToSpread: (spread: number) => void }>({
+/** Lets page content navigate the book (contents list) and open a plate large. */
+export const NavContext = createContext<{ goToSpread: (spread: number) => void; openPlate: (plate: Plate) => void }>({
   goToSpread: () => {},
+  openPlate: () => {},
 });
 export const useNav = () => useContext(NavContext);
 

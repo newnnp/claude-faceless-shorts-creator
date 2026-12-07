@@ -359,3 +359,58 @@ button {
 .reader .small {
   font-size: 15px;
 }
+
+/* ---------- plate lightbox ------------------------------------------------ */
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(6, 5, 4, 0.94);
+  color: #ece6da;
+  display: grid;
+  place-items: center;
+}
+.lightbox:not([open]) {
+  display: none;
+}
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.lightbox__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+.lightbox__fig img {
+  max-width: min(92vw, 1400px);
+  max-height: calc(100dvh - 140px);
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.lightbox__fig figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.lightbox__fig .display {
+  font-family: var(--serif);
+  font-size: 26px;
+}
+.lightbox__note {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}

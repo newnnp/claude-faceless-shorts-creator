@@ -1,6 +1,6 @@
 /* Accessible alternative: the whole book as one plain, scrollable document. */
 import { useEffect, useRef } from 'react';
-import { about, intro, projects, site, type Media } from './content';
+import { about, intro, plates, projects, site, type Media } from './content';
 
 const alt = (m?: Media) => m?.alt;
 
@@ -49,7 +49,10 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
               </li>
             ))}
             <li>
-              <a href="#r-about">About &amp; contact</a>
+              <a href="#r-plates">Plates — the index of works</a>
+            </li>
+            <li>
+              <a href="#r-about">About &amp; commissions</a>
             </li>
           </ol>
         </nav>
@@ -80,7 +83,7 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
               ))}
             </ul>
             <p className="small">
-              Client: {p.client}. Role: {p.role}. Images: {[alt(p.media.hero), alt(p.media.secondary)].filter(Boolean).join(' ')}
+              Series: {p.client}. Materials: {p.role}. Images: {[alt(p.media.hero), alt(p.media.secondary)].filter(Boolean).join(' ')}
             </p>
             <p>
               <a href={p.link.href} target="_blank" rel="noopener noreferrer">
@@ -94,15 +97,33 @@ export function ReadingView({ onClose, onJump }: { onClose: () => void; onJump: 
           </section>
         ))}
 
+        <section id="r-plates" aria-labelledby="r-plates-h">
+          <h2 id="r-plates-h" className="display">
+            Plates
+          </h2>
+          <ol>
+            {[...plates.studio, ...plates.gallery].map((p) => (
+              <li key={p.title}>
+                <strong>{p.title}</strong> — {p.note}. {p.media.alt}
+              </li>
+            ))}
+          </ol>
+          <p>
+            <button type="button" className="linklike" onClick={() => onJump(6)}>
+              Show the plates in the book
+            </button>
+          </p>
+        </section>
+
         <section id="r-about" aria-labelledby="r-about-h">
           <h2 id="r-about-h" className="display">
-            About &amp; contact
+            About &amp; commissions
           </h2>
           {about.bio.map((b) => (
             <p key={b}>{b}</p>
           ))}
-          <p className="small">Clients: {about.clients.join(', ')}.</p>
-          <p className="small">Recognition: {about.awards.join(', ')}.</p>
+          <p className="small">Made for: {about.clients.join(', ')}.</p>
+          <p className="small">{about.awards.join(', ')}.</p>
           <h3 className="display">{about.contactHeadline}</h3>
           <p>{about.contactText}</p>
           <p>

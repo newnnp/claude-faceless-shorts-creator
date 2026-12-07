@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Book, type BookHandle, type LeafDef } from './book/Book';
-import { site } from './content';
+import { site, type Plate } from './content';
 import { Cup, Pencil } from './scene/Props';
 import { grainTexture, woodTexture } from './scene/textures';
 import { NavContext } from './spreads/kit';
 import { Cover, EndPage, SPREADS, Verso } from './spreads/Spreads';
 import { ReadingView } from './ReadingView';
+import { Lightbox } from './Lightbox';
 
 type Mode = 'spread' | 'single';
 
@@ -50,9 +51,11 @@ function useReducedMotion() {
 }
 
 /* position ↔ spread mapping.
-   spread mode: position = spread number (0 = closed, 1–6).
-   single mode: position = page number (0 = closed, 1–12 pages, 13 = end). */
-const toSpread = (mode: Mode, pos: number) => (mode === 'spread' ? pos : pos === 0 ? 0 : Math.min(6, Math.ceil(pos / 2)));
+   spread mode: position = spread number (0 = closed, 1–N).
+   single mode: position = page number (0 = closed, 1–2N pages, 2N+1 = end). */
+const N_SPREADS = SPREADS.length;
+const toSpread = (mode: Mode, pos: number) =>
+  mode === 'spread' ? pos : pos === 0 ? 0 : Math.min(N_SPREADS, Math.ceil(pos / 2));
 const fromSpread = (mode: Mode, s: number) => (mode === 'spread' ? s : s === 0 ? 0 : s * 2 - 1);
 
 export default function App() {
@@ -61,6 +64,7 @@ export default function App() {
   const book = useRef<BookHandle>(null);
   const [pos, setPos] = useState(0);
   const [reader, setReader] = useState(false);
+  const [plate, setPlate] = useState<Plate | null>(null);
   const lastMode = useRef(mode);
   const [initial, setInitial] = useState(0);
 
@@ -88,16 +92,16 @@ export default function App() {
       ...pages.map((p, i) => ({ key: `page-${i + 1}`, front: p, back: <Verso tone={i % 2 ? 'cream' : 'black'} /> })),
     ];
   }, [mode]);
-  const base = mode === 'spread' ? SPREADS[5].right : <EndPage />;
+  const base = mode === 'spread' ? SPREADS[N_SPREADS - 1].right : <EndPage />;
   const maxPos = leaves.length;
 
   const goToSpread = useCallback((s: number) => book.current?.goTo(fromSpread(lastMode.current, s)), []);
-  const nav = useMemo(() => ({ goToSpread }), [goToSpread]);
+  const nav = useMemo(() => ({ goToSpread, openPlate: setPlate }), [goToSpread]);
 
   // keyboard
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (reader || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (reader || plate || e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       const b = book.current;
@@ -109,7 +113,7 @@ export default function App() {
     };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
-  }, [reader, maxPos]);
+  }, [reader, plate, maxPos]);
 
   const spreadNo = toSpread(mode, pos);
   const label =
@@ -119,7 +123,7 @@ export default function App() {
         ? 'End'
         : `${SPREADS[spreadNo - 1].title}${mode === 'single' ? (pos % 2 ? ' · left page' : ' · right page') : ''}`;
   const counter =
-    mode === 'spread' ? `${String(spreadNo).padStart(2, '0')} / 06` : `${String(pos).padStart(2, '0')} / ${String(maxPos - 1).padStart(2, '0')}`;
+    mode === 'spread' ? `${String(spreadNo).padStart(2, '0')} / ${String(N_SPREADS).padStart(2, '0')}` : `${String(pos).padStart(2, '0')} / ${String(maxPos - 1).padStart(2, '0')}`;
 
   return (
     <NavContext.Provider value={nav}>
@@ -136,7 +140,7 @@ export default function App() {
             <span className="wordmark__dot" aria-hidden />
             {site.wordmark}
           </a>
-          <button type="button" className="cta" onClick={() => goToSpread(6)}>
+          <button type="button" className="cta" onClick={() => goToSpread(N_SPREADS)}>
             Get in touch
           </button>
         </header>
@@ -146,7 +150,7 @@ export default function App() {
             <div className="desk" style={{ backgroundImage: `url(${textures.wood})` }} />
             {mode === 'spread' ? (
               <>
-                <Cup style={{ width: Math.round(pageW * 0.46), right: '2.5%', top: '1.5%', transform: 'translateZ(30px)' }} />
+                <Cup style={{ width: Math.round(pageW * 0.46), right: '-1.5%', top: '2%', transform: 'translateZ(30px)' }} />
                 <Pencil style={{ height: Math.round(pageH * 0.62), left: '5.5%', top: '30%', transform: 'rotate(-14deg)' }} />
               </>
             ) : (
@@ -192,6 +196,7 @@ export default function App() {
           {pos === 0 ? 'Book closed.' : `${label}. ${counter.replace(' / ', ' of ')}.`}
         </p>
 
+        {plate && <Lightbox plate={plate} onClose={() => setPlate(null)} />}
         {reader && <ReadingView onClose={() => setReader(false)} onJump={(s) => (setReader(false), goToSpread(s))} />}
       </div>
     </NavContext.Provider>

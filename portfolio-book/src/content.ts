@@ -2,10 +2,10 @@
    CONTENT — edit everything about the portfolio here.
    -----------------------------------------------------------------------------
    • Text, links and project data live in this one file.
-   • Images: every `media` field accepts either a built-in artwork
-       { type: 'art', art: 'synth', alt: '…' }
-     or your own picture (put files in /public/images):
-       { type: 'image', src: 'images/my-shot.jpg', alt: '…' }
+   • Images: every `media` field accepts either your own picture
+     (files live in /public/images):
+       img('my-shot', 'alt text')  →  { type: 'image', src: 'images/my-shot.webp', alt }
+     or a built-in artwork: { type: 'art', art: 'synth', alt: '…' }
    • The spreads' layouts live in src/spreads/ (one component per spread).
    ============================================================================= */
 
@@ -31,6 +31,13 @@ export interface Stat {
   label: string;
 }
 
+/** One sculpture in the Plates index. */
+export interface Plate {
+  title: string;
+  note: string;
+  media: Media;
+}
+
 export interface Project {
   /** Short running title used in the page header, contents and controls. */
   title: string;
@@ -49,150 +56,177 @@ export interface Project {
   extra?: Record<string, string>;
 }
 
+const img = (name: string, alt: string): Media => ({ type: 'image', src: `images/${name}.webp`, alt });
+
 export const site = {
-  name: 'Your Name',
-  wordmark: 'yourname',
-  role: 'Independent designer & art director',
-  location: 'Lisbon — working worldwide',
-  email: 'hello@yourname.com',
-  availability: 'Booking projects from March 2027',
-  years: '2019 — 2026',
+  name: 'LO Origins',
+  wordmark: 'lo origins',
+  role: 'Faceted animal sculpture & collectible trophies',
+  location: 'Studio & gallery — shipping worldwide',
+  email: 'hello@loorigins.com',
+  availability: 'Taking commissions for 2027',
+  years: '2024 — 2026',
   socials: [
     { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'Are.na', href: 'https://www.are.na/' },
+    { label: 'Pinterest', href: 'https://pinterest.com/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Read.cv', href: 'https://read.cv/' },
+    { label: 'Behance', href: 'https://www.behance.net/' },
   ] as Link[],
 };
 
 export const intro = {
-  label: 'Selected Works, Vol. 07',
-  headline: ['Quiet objects,', 'loud ideas.'],
+  label: 'Selected Works, Vol. 01',
+  headline: ['Every facet,', 'an origin story.'],
   text:
-    'I design products, identities and printed matter for companies that care how things feel in the hand. This book collects four recent projects — what the brief was, what we made, and what changed because of it.',
+    'LO Origins makes animals out of light: faceted bodies in lacquer, gemstone and gold, each one set on a hand-split block of black stone with a glowing edge. This book collects four series and the full index of plates.',
   meta: [
-    { label: 'Practice', value: 'Product · Identity · Editorial' },
-    { label: 'Based in', value: 'Lisbon, PT' },
-    { label: 'Since', value: '2014' },
+    { label: 'Medium', value: 'Lacquer · Gold leaf · Stone' },
+    { label: 'Mark', value: 'The LO hexagon' },
+    { label: 'Works', value: '24 in this volume' },
   ],
   howTo:
-    'Click a page edge, drag a corner, swipe, or use the ← → keys to turn pages. Esc closes the book.',
+    'Click a page edge, drag a corner, swipe, or use the ← → keys to turn pages. Click a plate to see it large. Esc closes the book.',
 };
 
 export const projects: Project[] = [
   {
-    title: 'Halcyon',
-    kicker: 'Product launch',
-    client: 'Halcyon Instruments',
+    title: 'Zodiac Hall',
+    kicker: 'Clock-tower series',
+    client: 'Zodiac Hall',
     year: '2026',
-    role: 'Art direction, web, 3D',
-    headline: 'A piece of art. A piece of engineering.',
+    role: 'Bronze, gold, clockwork',
+    headline: 'Time, kept by dragons.',
     summary:
-      'Launch site and campaign for the H-1, a desktop synthesizer milled from a single block of alloy.',
+      'A series of zodiac clock towers: Art Deco bronze columns with a working dial, each climbed by the animal of its year.',
     body: [
-      'The H-1 is built like a watch, so we built the launch like one: every section is a close-up, every interaction a click of a detent.',
-      'Real-time renders let visitors turn the instrument over, open the chassis and play each module.',
+      'Each tower is built like a stepped skyscraper in brushed bronze, with the LO hexagon cast into its plinth.',
+      'The animals coil, climb and perch on the architecture, so the clock face becomes part of the story of the year.',
     ],
     stats: [
-      { value: '6.2M', label: 'launch-week views' },
-      { value: '41%', label: 'pre-order conversion' },
+      { value: '12', label: 'animals, one per year' },
+      { value: '1', label: 'dial on every tower' },
     ],
-    link: { label: 'View case study', href: 'https://example.com/halcyon' },
+    link: { label: 'Enquire about the series', href: 'mailto:hello@loorigins.com?subject=Zodiac%20Hall' },
     media: {
-      hero: { type: 'art', art: 'synth', alt: 'A brass-and-graphite desktop synthesizer lit from above on black.' },
-      secondary: { type: 'art', art: 'device', alt: 'A glowing blue control surface with a grid of module icons.' },
+      hero: img('dragon-clock', 'A ruby-and-gold dragon coiled around a bronze Art Deco clock tower, lit in red on black.'),
+      secondary: img('monkey-tree', 'A small monkey climbing a bronze tree that grows out of a clock tower, golden leaves at the top.'),
     },
     extra: {
-      callout: 'Micro-forged alloy frame',
-      rightHeadline: 'built to suit your hands',
-      rightText:
-        'Sixteen modules, one surface. The interface rearranges itself around the patch you are playing.',
+      callout: 'Ruby lacquer · brushed bronze',
+      rightHeadline: 'a monkey for the year of the monkey',
+      rightText: '',
     },
   },
   {
-    title: 'Northwind Atlas',
-    kicker: 'Identity system',
-    client: 'Northwind Atlas',
+    title: 'Pop Safari',
+    kicker: 'Primary-colour series',
+    client: 'Pop Safari',
     year: '2025',
-    role: 'Identity, type, motion',
-    headline: 'A compass for a company that maps the sea.',
+    role: 'Lacquered resin, stone',
+    headline: 'Big cats, in primary colours.',
     summary:
-      'A complete identity for an ocean-mapping nonprofit — a drawn N that becomes a bearing, a grid, and a typeface.',
+      'The wild animals of the collection, faceted and painted in red, yellow and cobalt, then set loose on slabs of black stone.',
     body: [
-      'Every surface of the system is generated from a single bearing angle, so the mark can point to wherever the work is happening that week.',
-      'Delivered as a living toolkit: 1 custom typeface, 212 icons and a chart library used across 14 research vessels.',
+      'Every stripe and rosette follows the facets, so the pattern breaks and re-forms as you walk around the piece.',
+      'A gold LO hexagon is set into each animal, like a brand on the shoulder, and repeated on the plinth.',
     ],
     stats: [
-      { value: '14', label: 'ships wearing it' },
-      { value: '212', label: 'drawn icons' },
-      { value: '1', label: 'typeface' },
+      { value: '3', label: 'colours, no gradients' },
+      { value: '4', label: 'animals so far' },
+      { value: '1', label: 'gold seal each' },
     ],
-    link: { label: 'See the system', href: 'https://example.com/northwind' },
+    link: { label: 'Enquire about the series', href: 'mailto:hello@loorigins.com?subject=Pop%20Safari' },
     media: {
-      hero: { type: 'art', art: 'atlas', alt: 'Identity poster: a large drawn letter N on a cobalt chart grid with compass arcs.' },
+      hero: img('tiger', 'A prowling tiger sculpture in faceted red, yellow and black stripes on a black stone base.'),
     },
   },
   {
-    title: 'Field Notes',
-    kicker: 'Editorial platform',
-    client: 'Field Notes Quarterly',
+    title: 'Kintsugi',
+    kicker: 'Obsidian & gold',
+    client: 'Kintsugi',
     year: '2025',
-    role: 'Editorial design, CMS',
-    headline: 'Slow journalism, built for fast phones.',
-    summary:
-      'A publishing system for a long-form travel quarterly, designed so that the print and screen editions are set from the same grid.',
+    role: 'Black glass, gold seams',
+    headline: 'Broken rock, mended in gold.',
+    summary: 'Monkey King on a mountain of black stone, its cracks filled with gold, after the Japanese art of kintsugi.',
     body: [
-      'Writers file once; the layout engine sets the story for paper, tablet and phone, keeping the print edition’s rhythm of image, pause and text.',
-      'Average reading time doubled in the first season — the opposite of what the industry told us to expect.',
+      'The body is cut from black faceted glass with every edge traced in gold, so the figure looks drawn in light.',
+      'The mountain beneath is split and repaired with gold seams: a reminder that the cracks are part of the origin story.',
     ],
     stats: [
-      { value: '2×', label: 'time on story' },
-      { value: '38', label: 'issues set' },
-      { value: '0', label: 'pop-ups' },
+      { value: '1', label: 'staff across the shoulders' },
+      { value: '24k', label: 'gold seams' },
+      { value: '1', label: 'golden peach' },
     ],
     quote: {
-      text: 'It is the first website that reads like our magazine smells.',
-      by: 'Editor-in-chief, Field Notes',
+      text: 'The cracks are where the light gets in, so we filled them with gold.',
+      by: 'LO Origins studio notes',
     },
-    link: { label: 'Read an issue', href: 'https://example.com/field-notes' },
+    link: { label: 'Enquire about this piece', href: 'mailto:hello@loorigins.com?subject=Kintsugi' },
     media: {
-      hero: { type: 'art', art: 'landscape', alt: 'Dawn over layered blue mountains, a single figure on the ridge.' },
+      hero: img('monkey-kintsugi', 'Monkey King in black faceted glass outlined in gold, sitting on a black rock cracked with gold seams.'),
     },
   },
   {
-    title: 'Orbit',
-    kicker: 'Mobile banking',
-    client: 'Orbit Bank',
-    year: '2024',
-    role: 'Product design lead',
-    headline: 'Money, without the noise.',
+    title: 'Legends',
+    kicker: 'Mythic series',
+    client: 'Legends',
+    year: '2026',
+    role: 'Gold, ruby, sapphire',
+    headline: 'Heroes on a cloud.',
     summary:
-      'A calmer banking app: one timeline, one balance, and notifications only when something actually needs you.',
+      'The Monkey King, mid-leap on a cloud of white and gold, staff in hand, shading his eyes to look for the next adventure.',
     body: [
-      'We removed eleven tabs and replaced them with a single timeline that answers the only question people open a bank app to ask: am I okay?',
+      'Gold fur, a ruby cape and sapphire trousers: the classic colours of the hero, rebuilt facet by facet.',
     ],
     stats: [
-      { value: '4.8', label: 'App Store rating' },
-      { value: '−38%', label: 'support tickets' },
-      { value: '1.2M', label: 'monthly users' },
+      { value: '72', label: 'transformations' },
+      { value: '1', label: 'cloud' },
+      { value: '∞', label: 'mischief' },
     ],
-    link: { label: 'Open the prototype', href: 'https://example.com/orbit' },
+    link: { label: 'Enquire about the series', href: 'mailto:hello@loorigins.com?subject=Legends' },
     media: {
-      hero: { type: 'art', art: 'phones', alt: 'Two phones showing a minimal banking timeline and a balance screen.' },
+      hero: img('monkey-king', 'The Monkey King in faceted gold with a red cape and blue trousers, leaping from a white-and-gold cloud.'),
     },
   },
 ];
 
+/** The Plates index: the rest of the collection, in two groups. */
+export const plates: { studio: Plate[]; gallery: Plate[] } = {
+  studio: [
+    { title: 'Pearl Dragon', note: 'Ruby, emerald, gold', media: img('dragon-pearl', 'A long red-and-gold dragon holding a golden pearl above a white cloud.') },
+    { title: 'Golden Fleece', note: 'Gem wool, gold horns', media: img('ram-gem', 'A reclining ram with wool of red and gold gems.') },
+    { title: 'Obsidian Ram', note: 'Black glass, red horns', media: img('ram-obsidian', 'A black faceted ram with red-and-gold horns.') },
+    { title: 'Ember Ibex', note: 'Red lacquer, gold', media: img('ibex-ember', 'A red-and-gold ibex standing on a black rock.') },
+    { title: 'Compass Leopard', note: 'Lacquer, bronze dial', media: img('leopard-clock', 'A pop-art leopard sitting around a bronze compass clock.') },
+    { title: 'Pangolin', note: 'Black and gold scales', media: img('pangolin', 'A standing pangolin with black and gold scales.') },
+    { title: 'Arowana', note: 'Red and gold, sapphire wave', media: img('arowana', 'A red-and-gold arowana leaping from a blue faceted wave.') },
+    { title: 'Hornbill', note: 'Black, orange casque', media: img('hornbill', 'A black hornbill with a red and yellow casque on a branch.') },
+    { title: 'Sea Turtle', note: 'Jade, sapphire, gold', media: img('turtle', 'A sea turtle with a jade-and-gold shell swimming above coral.') },
+  ],
+  gallery: [
+    { title: 'Snow Leopard', note: '2024 · 122 × 28 × 56 cm', media: img('snow-leopard-gallery', 'A pop-art snow leopard on a white plinth beneath the LO Origins wall sign.') },
+    { title: 'Elephant', note: 'Primary colours', media: img('elephant', 'An elephant with its trunk raised, in red, yellow and blue facets.') },
+    { title: 'Eagle', note: 'Wings open', media: img('eagle', 'An eagle with outstretched yellow, orange and blue wings on a black column.') },
+    { title: 'Ibex', note: 'Cobalt and yellow', media: img('ibex-gallery', 'A blue, white and yellow ibex on a black rock in a white gallery.') },
+    { title: 'Red-crowned Crane', note: 'One leg, one wing', media: img('crane', 'A white crane with black and blue wings, standing on one leg.') },
+    { title: 'Snowy Owl', note: 'Ivory, lapis', media: img('owl', 'A white owl with blue and black facets on a dark stone.') },
+    { title: 'Red Panda', note: 'On a bronze branch', media: img('red-panda', 'A red panda with a striped red-and-blue tail on a bronze branch.') },
+    { title: 'Tapir', note: 'Black, pearl, gold band', media: img('tapir', 'A black and pearl-white tapir with gold bands.') },
+    { title: 'Yak', note: 'Black, red and blue mantle', media: img('yak', 'A black yak with yellow horns and a red and blue mantle.') },
+  ],
+};
+
 export const about = {
   headline: 'About',
-  portrait: { type: 'art', art: 'portrait', alt: 'Portrait of the designer, in shadow.' } as Media,
+  portrait: img('gorilla', 'A cobalt, silver and gold gorilla on a black rock, holding a golden hexagon.'),
   bio: [
-    'I am an independent designer and art director. Before going solo I led design at two studios and one start-up that you have probably never heard of, but whose app you might have used.',
-    'I work best with small teams who want to make one thing very well.',
+    'LO Origins is a sculpture studio that turns animals into faceted, gem-coloured objects. Every piece starts as a low-poly drawing and ends as a lacquered, gilded figure on a hand-split base.',
+    'Each base is lit from beneath and carries the LO hexagon, our mark of origin.',
   ],
-  clients: ['Halcyon', 'Northwind', 'Field Notes', 'Orbit', 'Atelier Sud', 'Common Hours', 'Lumen Audio', 'Parallel Press'],
-  awards: ['Type award, 2025', 'Site of the Day ×6', 'Young designer prize, 2022'],
-  contactHeadline: 'Let’s make something worth keeping.',
-  contactText: 'Tell me about the thing you are making. I reply to every message within two working days.',
+  clients: ['Private collectors', 'Hotels', 'Corporate gifts', 'Award trophies', 'Gallery shows'],
+  awards: ['24 works in Vol. 01', 'Made to order', 'Signed and numbered'],
+  contactHeadline: 'Commission your origin story.',
+  contactText:
+    'Tell us about the animal, the occasion and where it will live. We reply to every enquiry within two working days.',
   colophon: 'Set in Instrument Serif and Inter Tight. Bound in code, printed on screen. ',
 };

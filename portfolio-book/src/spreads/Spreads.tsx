@@ -1,7 +1,7 @@
 /* The six double-page spreads. Each spread is art-directed on its own;
    all words and images come from ../content.ts. */
 import type { ReactNode } from 'react';
-import { about, intro, projects, site } from '../content';
+import { about, intro, plates, projects, site, type Plate } from '../content';
 import { ExtLink, Media, Meta, Page, useNav } from './kit';
 
 export interface SpreadDef {
@@ -36,7 +36,8 @@ function IntroRight() {
   const { goToSpread } = useNav();
   const entries = [
     ...projects.map((p, i) => ({ n: String(i + 1).padStart(2, '0'), title: p.title, kicker: p.kicker, spread: i + 2 })),
-    { n: '05', title: 'About & contact', kicker: 'The person behind it', spread: 6 },
+    { n: '05', title: 'Plates', kicker: 'The full index of works', spread: 6 },
+    { n: '06', title: 'About & commissions', kicker: 'The studio behind the mark', spread: 7 },
   ];
   return (
     <Page tone="cream" side="right" folio={folio(1, 'right')} running="Contents">
@@ -100,9 +101,9 @@ function P1Right() {
         <div className="p1r__foot">
           <Meta
             items={[
-              { label: 'Client', value: p.client },
+              { label: 'Series', value: p.client },
               { label: 'Year', value: p.year },
-              { label: 'Role', value: p.role },
+              { label: 'Materials', value: p.role },
             ]}
           />
           <div className="p1r__stats">
@@ -206,7 +207,7 @@ function P3Right() {
   const p = projects[2];
   return (
     <Page tone="black" side="right" bleed folio={folio(4, 'right')} running={p.client}>
-      <Media media={p.media.hero} className="fill" />
+      <Media media={p.media.hero} className="fill p3r__img" />
       <div className="p3r__caption">
         <p>
           <em className="display">Fig. 3</em> — {p.summary}
@@ -260,10 +261,61 @@ function P4Right() {
   );
 }
 
-/* ---------- 6 · About & contact ------------------------------------------- */
+/* ---------- 6 · Plates: the index of works --------------------------------- */
+function PlateGrid({ items, start }: { items: Plate[]; start: number }) {
+  const { openPlate } = useNav();
+  return (
+    <ol className="plates" start={start}>
+      {items.map((p, i) => (
+        <li key={p.title}>
+          <button type="button" className="plate" data-no-turn onClick={() => openPlate(p)} aria-label={`${p.title}, view large`}>
+            <Media media={p.media} className="plate__img" />
+            <span className="plate__cap">
+              <span className="plate__n">{String(start + i).padStart(2, '0')}</span> {p.title}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function PlatesLeft() {
+  return (
+    <Page tone="black" side="left" folio={folio(6, 'left')} running="Plates — Night studio">
+      <div className="plates-page">
+        <header className="plates-page__head">
+          <h2 className="plates-page__title display">
+            Plates <em>I–IX</em>
+          </h2>
+          <p className="eyebrow">In the night studio</p>
+        </header>
+        <PlateGrid items={plates.studio} start={1} />
+      </div>
+    </Page>
+  );
+}
+
+function PlatesRight() {
+  return (
+    <Page tone="cream" side="right" folio={folio(6, 'right')} running="Plates — Gallery">
+      <div className="plates-page">
+        <header className="plates-page__head">
+          <h2 className="plates-page__title display">
+            Plates <em>X–XVIII</em>
+          </h2>
+          <p className="eyebrow">On the gallery floor</p>
+        </header>
+        <PlateGrid items={plates.gallery} start={10} />
+      </div>
+    </Page>
+  );
+}
+
+/* ---------- 7 · About & contact ------------------------------------------- */
 function AboutLeft() {
   return (
-    <Page tone="black" side="left" folio={folio(6, 'left')} running={about.headline}>
+    <Page tone="black" side="left" folio={folio(7, 'left')} running={about.headline}>
       <div className="abl">
         <Media media={about.portrait} className="abl__img" />
         <div className="abl__text">
@@ -278,11 +330,11 @@ function AboutLeft() {
           ))}
           <div className="abl__lists">
             <div>
-              <p className="eyebrow">Clients</p>
+              <p className="eyebrow">Made for</p>
               <p className="small muted">{about.clients.join(' · ')}</p>
             </div>
             <div>
-              <p className="eyebrow">Recognition</p>
+              <p className="eyebrow">Every piece</p>
               <p className="small muted">{about.awards.join(' · ')}</p>
             </div>
           </div>
@@ -294,7 +346,7 @@ function AboutLeft() {
 
 function AboutRight() {
   return (
-    <Page tone="cream" side="right" folio={folio(6, 'right')} running="Contact">
+    <Page tone="cream" side="right" folio={folio(7, 'right')} running="Commissions">
       <div className="abr">
         <h2 className="abr__title display">{about.contactHeadline}</h2>
         <p className="lede lede--dark">{about.contactText}</p>
@@ -302,7 +354,7 @@ function AboutRight() {
           {site.email}
         </a>
         <a className="btn-link btn-link--blue abr__btn" href={`mailto:${site.email}?subject=New%20project`}>
-          Start a project →
+          Start a commission →
         </a>
         <ul className="abr__socials">
           {site.socials.map((s) => (
@@ -328,7 +380,8 @@ export const SPREADS: SpreadDef[] = [
   { id: 'p2', title: projects[1].title, left: <P2Left />, right: <P2Right /> },
   { id: 'p3', title: projects[2].title, left: <P3Left />, right: <P3Right /> },
   { id: 'p4', title: projects[3].title, left: <P4Left />, right: <P4Right /> },
-  { id: 'about', title: 'About & contact', left: <AboutLeft />, right: <AboutRight /> },
+  { id: 'plates', title: 'Plates', left: <PlatesLeft />, right: <PlatesRight /> },
+  { id: 'about', title: 'About & commissions', left: <AboutLeft />, right: <AboutRight /> },
 ];
 
 /* ---------- Covers & endpapers -------------------------------------------- */
@@ -337,7 +390,8 @@ export function Cover() {
     <div className="cover">
       <div className="cover__hinge" aria-hidden />
       <div className="cover__body">
-        <p className="cover__vol">Vol. 07</p>
+        <p className="cover__vol">Vol. 01</p>
+        <LoMark className="cover__mark" />
         <h1 className="cover__title">
           <span className="display">{site.name}</span>
           <span className="cover__dash" aria-hidden>
@@ -371,5 +425,18 @@ export function EndPage() {
       </div>
       <div className="page__gutter" aria-hidden />
     </div>
+  );
+}
+
+/** The LO hexagon, drawn as a single gold line. */
+export function LoMark({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 112" aria-hidden>
+      <g fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="miter">
+        <path d="M50 4 94 29v54L50 108 6 83V29z" />
+        <path d="M30 36v42h18" />
+        <path d="M54 36h8a16 21 0 0 1 0 42h-8z" />
+      </g>
+    </svg>
   );
 }
