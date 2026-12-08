@@ -1,0 +1,50 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-system" data-composition-id="system" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.11 // THE SYSTEM" style="left:120px;top:300px;font-size:28px">SC.11 // THE SYSTEM</div>
+      <div class="mask abs" style="left:128px;top:350px"><span class="h ln t" style="font-size:132px;color:var(--bone)">3 STEPS</span></div>
+      <div class="blk  abs e1" style="left:120px;top:520px;width:196px;height:250px"><span class="h" style="font-size:34px;line-height:1">UPLOAD<br>CONTEXT</span><i class="xh e1-x" data-layout-ignore></i></div>
+      <div class="blk  abs e2" style="left:352px;top:520px;width:196px;height:250px"><span class="h" style="font-size:29px;line-height:1">FEED<br>DOCUMENTS</span><i class="xh e2-x" data-layout-ignore></i></div>
+      <div class="blk red abs e3 red" style="left:584px;top:520px;width:196px;height:250px"><span class="h" style="font-size:36px;line-height:1">AUTO-<br>MATE<br>REPEATS</span><i class="xh e3-x" data-layout-ignore></i></div>
+      <div class="vrule c1" style="left:217px;top:770px;height:80px"></div>
+      <div class="vrule c2" style="left:449px;top:770px;height:80px"></div>
+      <div class="vrule c3" style="left:681px;top:770px;height:80px"></div>
+      <div class="hrule ax" style="left:120px;top:849px;width:650px"></div>
+      <div class="arrow-r axh" style="left:768px;top:837px"></div>
+      <div class="mono b abs n1" data-text="01" style="left:200px;top:880px;font-size:30px">01</div>
+      <div class="mono b abs n2" data-text="02" style="left:432px;top:880px;font-size:30px">02</div>
+      <div class="mono b abs n3" data-text="03" style="left:664px;top:880px;font-size:30px">03</div>
+      <div class="mono abs g1" data-text="ONCE" style="left:184px;top:926px;font-size:28px">ONCE</div>
+      <div class="mono abs g2" data-text="REAL DOCS" style="left:375px;top:926px;font-size:28px">REAL DOCS</div>
+      <div class="mono abs g3" data-text="REPEATED" style="left:614px;top:926px;font-size:28px">REPEATED</div>
+      <div class="mono b abs rp" data-text="RUNS // ON REPEAT" style="left:120px;top:1050px;font-size:34px">RUNS // ON REPEAT</div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-system");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.15);
+      AX.draw(tl, $(".ax"), 0.2, { dur: 0.7, ease: "power2.inOut" }); AX.show(tl, $(".axh"), 0.85, 0.1);
+      AX.rise(tl, $(".t"), 0.35);
+      AX.drop(tl, $(".e1"), 0.4); AX.draw(tl, $(".c1"), 0.8, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n1"), 0.9); AX.type(tl, $(".g1"), 1.0);
+      AX.drop(tl, $(".e2"), 1.5); AX.draw(tl, $(".c2"), 1.9, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n2"), 2.0); AX.type(tl, $(".g2"), 2.1);
+      AX.drop(tl, $(".e3"), 3.1); AX.draw(tl, $(".c3"), 3.5, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n3"), 3.6); AX.type(tl, $(".g3"), 3.7);
+      AX.show(tl, [$(".e1-x"), $(".e2-x"), $(".e3-x")], 3.9);
+      AX.type(tl, $(".rp"), 4.5);
+
+      window.__timelines["system"] = tl;
+    })();
+  </script>
+</template>

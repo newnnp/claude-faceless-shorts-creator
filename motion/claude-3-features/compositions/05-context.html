@@ -1,0 +1,45 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+    .ruler { position: absolute; left: 120px; top: 1020px; width: 660px; height: 70px; transform-origin: 0 50%;
+      background: repeating-linear-gradient(90deg, var(--bone) 0 2px, transparent 2px 13.2px);
+      border-bottom: 3px solid var(--bone); }
+
+  </style>
+  <div id="root" class="sc-context" data-composition-id="context" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.05 // FEATURE 02" style="left:120px;top:300px;font-size:28px">SC.05 // FEATURE 02</div>
+      <div class="blk  abs n" style="left:120px;top:350px;width:250px;height:190px"><span class="h" style="font-size:160px;line-height:1">02</span><i class="xh n-x" data-layout-ignore></i></div>
+      <div class="mono b abs ft" data-text="FEATURE // 02 OF 3" style="left:410px;top:420px;font-size:28px">FEATURE // 02 OF 3</div>
+      <div class="mask abs" style="left:128px;top:570px"><span class="h ln p" style="font-size:96px;color:var(--bone)">LONG CONTEXT</span></div>
+      <div class="blk red abs cnt" style="left:120px;top:700px;width:660px;height:240px;flex-direction:column"><span class="h tabular num" style="font-size:150px;line-height:1">200,000</span><span class="mono b ctl" data-text="TOKENS // 1 CONVERSATION" style="font-size:28px;color:var(--bone);margin-top:14px">TOKENS // 1 CONVERSATION</span><i class="xh cnt-x" data-layout-ignore></i></div>
+      <div class="ruler rul"></div>
+      <div class="mono b abs rl" data-text="≈ 500 PAGES" style="left:120px;top:1110px;font-size:34px">≈ 500 PAGES</div>
+      <div class="mono abs rl2" data-text="1 TICK = 10 PAGES" style="left:430px;top:1116px;font-size:28px">1 TICK = 10 PAGES</div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-context");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.2);
+      AX.wipe(tl, $(".n"), 0.1, { dur: 0.5 }); AX.show(tl, $(".n-x"), 0.6); AX.type(tl, $(".ft"), 0.3);
+      AX.rise(tl, $(".p"), 0.7);
+      AX.wipe(tl, $(".cnt"), 3.1, { dur: 0.45 });
+      AX.count(tl, $(".num"), 3.45, 200000, { dur: 1.5 });
+      AX.type(tl, $(".ctl"), 5.0); AX.show(tl, $(".cnt-x"), 5.0);
+      tl.fromTo($(".rul"), { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 6.5);
+      AX.type(tl, $(".rl"), 6.8); AX.type(tl, $(".rl2"), 7.1);
+
+      window.__timelines["context"] = tl;
+    })();
+  </script>
+</template>

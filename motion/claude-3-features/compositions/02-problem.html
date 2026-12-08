@@ -1,0 +1,46 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-problem" data-composition-id="problem" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.02 // THE HABIT" style="left:120px;top:300px;font-size:28px">SC.02 // THE HABIT</div>
+      <div class="mono b abs u" data-text="USERS // MOST" style="left:120px;top:350px;font-size:28px">USERS // MOST</div>
+      <div class="mask abs" style="left:128px;top:405px"><span class="h ln t1" style="font-size:92px;color:var(--bone)">SEARCH-ENGINE</span></div>
+      <div class="mask abs" style="left:128px;top:500px"><span class="h ln t2" style="font-size:92px;color:var(--bone)">MODE.</span></div>
+      <div class="blk line abs q line" style="left:170px;top:650px;width:560px;height:116px"><span class="h" style="font-size:56px;line-height:1">QUESTION</span><i class="xh q-x" data-layout-ignore></i></div>
+      <div class="vrule v1" style="left:449px;top:766px;height:56px"></div>
+      <div class="arrow-d a1" style="left:437px;top:816px"></div>
+      <div class="blk  abs a" style="left:170px;top:838px;width:560px;height:116px"><span class="h" style="font-size:56px;line-height:1">ANSWER</span><i class="xh a-x" data-layout-ignore></i></div>
+      <div class="vrule v2" style="left:449px;top:954px;height:56px"></div>
+      <div class="arrow-d a2" style="left:437px;top:1004px"></div>
+      <div class="blk line abs m line" style="left:170px;top:1026px;width:560px;height:116px"><span class="h" style="font-size:56px;line-height:1">MOVE ON</span><i class="xh m-x" data-layout-ignore></i></div>
+      <div class="blk  abs wall red" style="left:120px;top:1166px;width:660px;height:22px"><i class="xh wall-x" data-layout-ignore></i></div>
+      <div class="mono b abs r" data-text="RESULTS // NONE" style="left:120px;top:1200px;font-size:28px;color:var(--red)">RESULTS // NONE</div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-problem");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.3); AX.type(tl, $(".u"), 0.6);
+      AX.rise(tl, [$(".t1"), $(".t2")], 2.2);
+      AX.wipe(tl, $(".q"), 4.2); AX.show(tl, $(".q-x"), 4.8);
+      AX.draw(tl, $(".v1"), 5.2, { axis: "y", dur: 0.3 }); AX.show(tl, $(".a1"), 5.45, 0.12);
+      AX.wipe(tl, $(".a"), 5.5); AX.show(tl, $(".a-x"), 6.0);
+      AX.draw(tl, $(".v2"), 6.1, { axis: "y", dur: 0.3 }); AX.show(tl, $(".a2"), 6.35, 0.12);
+      AX.wipe(tl, $(".m"), 6.35); AX.show(tl, $(".m-x"), 6.9);
+      AX.wipe(tl, $(".wall"), 8.6, { dur: 0.45 }); AX.type(tl, $(".r"), 8.9);
+
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>

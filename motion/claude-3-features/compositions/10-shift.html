@@ -1,0 +1,35 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-shift" data-composition-id="shift" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.10 // THE SHIFT" style="left:120px;top:300px;font-size:28px">SC.10 // THE SHIFT</div>
+      <div class="mono b abs f" data-text="FROM // ONE-OFF" style="left:120px;top:420px;font-size:30px">FROM // ONE-OFF</div>
+      <div class="mask abs" style="left:128px;top:480px"><span class="h ln q" style="font-size:120px;color:var(--grey)">QUESTIONS</span></div>
+      <div class="strike sk" style="left:110px;top:540px;width:690px;height:14px"></div>
+      <div class="mono b abs to" data-text="TO // BUILT AROUND IT" style="left:120px;top:690px;font-size:30px">TO // BUILT AROUND IT</div>
+      <div class="blk red abs s red" style="left:120px;top:740px;width:680px;height:190px"><span class="h" style="font-size:132px;line-height:1">SYSTEMS</span><i class="xh s-x" data-layout-ignore></i></div>
+    </div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-shift");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.type(tl, $(".k"), 0.0, { dur: 0.3 });
+      AX.type(tl, $(".f"), 0.05, { dur: 0.35 });
+      AX.rise(tl, $(".q"), 0.1, { dur: 0.6 });
+      AX.draw(tl, $(".sk"), 1.25, { dur: 0.35, ease: "power3.inOut" });
+      AX.type(tl, $(".to"), 2.0);
+      AX.wipe(tl, $(".s"), 2.3, { dur: 0.5 }); AX.show(tl, $(".s-x"), 2.8);
+
+      window.__timelines["shift"] = tl;
+    })();
+  </script>
+</template>

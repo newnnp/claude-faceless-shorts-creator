@@ -1,0 +1,45 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-leverage" data-composition-id="leverage" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.09 // USAGE" style="left:120px;top:300px;font-size:28px">SC.09 // USAGE</div>
+      <div class="mask abs" style="left:128px;top:350px"><span class="h ln t" style="font-size:132px;color:var(--bone)">USAGE</span></div>
+      <div class="mono b abs l1" data-text="CODING AGENTS" style="left:120px;top:500px;font-size:30px">CODING AGENTS</div>
+      <div class="blk  abs b1" style="left:120px;top:540px;width:660px;height:120px"><i class="xh b1-x" data-layout-ignore></i></div>
+      <div class="dim d1" style="left:120px;top:676px;width:660px"></div>
+      <div class="mono abs d1l" data-text="20×" style="left:120px;top:712px;font-size:28px">20×</div>
+      <div class="mono b abs l2" data-text="STANDARD CHATBOT" style="left:120px;top:780px;font-size:30px">STANDARD CHATBOT</div>
+      <div class="blk  abs b2" style="left:120px;top:820px;width:33px;height:120px"><i class="xh b2-x" data-layout-ignore></i></div>
+      <div class="dim d2" style="left:120px;top:956px;width:33px"></div>
+      <div class="mono abs d2l" data-text="1×" style="left:120px;top:992px;font-size:28px">1×</div>
+      <div class="blk red abs key red" style="left:120px;top:1040px;width:300px;height:190px"><span class="h" style="font-size:150px;line-height:1">20×</span><i class="xh key-x" data-layout-ignore></i></div>
+      <div class="mono b abs lv" data-text="LEVERAGE // HERE" style="left:460px;top:1090px;font-size:32px">LEVERAGE // HERE</div>
+      <div class="mono abs lv2" data-text="SCALE // TRUE" style="left:460px;top:1140px;font-size:28px">SCALE // TRUE</div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-leverage");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.2); AX.rise(tl, $(".t"), 0.3);
+      AX.type(tl, $(".l1"), 1.0); AX.wipe(tl, $(".b1"), 1.4, { dur: 0.9 }); AX.show(tl, $(".b1-x"), 2.3);
+      AX.draw(tl, $(".d1"), 2.2); AX.type(tl, $(".d1l"), 2.5);
+      AX.type(tl, $(".l2"), 3.3); AX.wipe(tl, $(".b2"), 3.7, { dur: 0.3 }); AX.show(tl, $(".b2-x"), 4.0);
+      AX.draw(tl, $(".d2"), 4.1, { dur: 0.2 }); AX.type(tl, $(".d2l"), 4.3);
+      AX.wipe(tl, $(".key"), 6.5, { dur: 0.5 }); AX.show(tl, $(".key-x"), 7.0);
+      AX.type(tl, $(".lv"), 6.8); AX.type(tl, $(".lv2"), 7.1);
+
+      window.__timelines["leverage"] = tl;
+    })();
+  </script>
+</template>

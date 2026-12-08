@@ -1,0 +1,34 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-payoff" data-composition-id="payoff" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.12 // THE DIFFERENCE" style="left:120px;top:300px;font-size:28px">SC.12 // THE DIFFERENCE</div>
+      <div class="mask abs" style="left:128px;top:470px"><span class="h ln u" style="font-size:136px;color:var(--bone)">USING AI</span></div>
+      <div class="blk red abs ne red" style="left:120px;top:660px;width:220px;height:190px"><span class="h" style="font-size:200px;line-height:1">≠</span><i class="xh ne-x" data-layout-ignore></i></div>
+      <div class="mask abs" style="left:128px;top:900px"><span class="h ln s" style="font-size:96px;color:var(--bone)">SAVING TIME</span></div>
+      <div class="dim d" style="left:120px;top:1040px;width:660px"></div>
+      <div class="mono abs dl" data-text="THE DIFFERENCE" style="left:120px;top:1076px;font-size:28px">THE DIFFERENCE</div>
+    </div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-payoff");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.type(tl, $(".k"), 0.0, { dur: 0.4 });
+      AX.rise(tl, $(".u"), 1.4);
+      AX.wipe(tl, $(".ne"), 2.6, { dur: 0.45 }); AX.show(tl, $(".ne-x"), 3.05);
+      AX.rise(tl, $(".s"), 3.1);
+      AX.draw(tl, $(".d"), 3.7, { dur: 0.6 }); AX.type(tl, $(".dl"), 4.0);
+
+      window.__timelines["payoff"] = tl;
+    })();
+  </script>
+</template>

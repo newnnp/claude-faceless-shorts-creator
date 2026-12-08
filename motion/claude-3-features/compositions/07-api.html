@@ -1,0 +1,49 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-api" data-composition-id="api" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.07 // FEATURE 03" style="left:120px;top:300px;font-size:28px">SC.07 // FEATURE 03</div>
+      <div class="blk  abs n" style="left:120px;top:350px;width:250px;height:190px"><span class="h" style="font-size:160px;line-height:1">03</span><i class="xh n-x" data-layout-ignore></i></div>
+      <div class="mono b abs ft" data-text="FEATURE // 03 OF 3" style="left:410px;top:420px;font-size:28px">FEATURE // 03 OF 3</div>
+      <div class="mask abs" style="left:128px;top:570px"><span class="h ln p" style="font-size:112px;color:var(--bone)">API ACCESS</span></div>
+      <div class="blk  abs ul red" style="left:120px;top:690px;width:660px;height:18px"><i class="xh ul-x" data-layout-ignore></i></div>
+      <div class="vrule v1" style="left:244px;top:708px;height:92px"></div>
+      <div class="vrule v2" style="left:589px;top:708px;height:92px"></div>
+      <div class="arrow-d a1" style="left:232px;top:798px"></div>
+      <div class="arrow-d a2" style="left:577px;top:798px"></div>
+      <div class="blk line abs c1 line" style="left:120px;top:820px;width:250px;height:120px"><span class="h" style="font-size:56px;line-height:1">AWS</span><i class="xh c1-x" data-layout-ignore></i></div>
+      <div class="blk line abs c2 line" style="left:400px;top:820px;width:380px;height:120px"><span class="h" style="font-size:46px;line-height:1">GOOGLE CLOUD</span><i class="xh c2-x" data-layout-ignore></i></div>
+      <div class="mono abs ch" data-text="CHANNEL // CLOUD MARKETPLACES" style="left:120px;top:966px;font-size:28px">CHANNEL // CLOUD MARKETPLACES</div>
+      <div class="mono b abs pu" data-text="POWER USERS // HERE" style="left:120px;top:1080px;font-size:34px">POWER USERS // HERE</div>
+      <div class="dim d" style="left:120px;top:1130px;width:420px"></div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-api");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.2);
+      AX.wipe(tl, $(".n"), 0.05, { dur: 0.5 }); AX.show(tl, $(".n-x"), 0.55); AX.type(tl, $(".ft"), 0.25);
+      AX.rise(tl, $(".p"), 0.35);
+      AX.wipe(tl, $(".ul"), 0.9, { dur: 0.5 });
+      AX.draw(tl, [$(".v1"), $(".v2")], 1.35, { axis: "y", dur: 0.3, stagger: 0.08 });
+      AX.show(tl, [$(".a1"), $(".a2")], 1.6, 0.12);
+      AX.wipe(tl, $(".c1"), 1.6); AX.wipe(tl, $(".c2"), 1.75);
+      AX.show(tl, [$(".c1-x"), $(".c2-x")], 2.3);
+      AX.type(tl, $(".ch"), 2.2);
+      AX.type(tl, $(".pu"), 4.2); AX.draw(tl, $(".d"), 4.5);
+
+      window.__timelines["api"] = tl;
+    })();
+  </script>
+</template>

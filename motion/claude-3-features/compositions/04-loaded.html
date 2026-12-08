@@ -1,0 +1,72 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+    .ghost { position: absolute; left: 450px; top: 780px; width: 330px; height: 110px;
+             border: 3px dashed var(--grey); }
+
+  </style>
+  <div id="root" class="sc-loaded" data-composition-id="loaded" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.04 // LOADED ONCE" style="left:120px;top:300px;font-size:28px">SC.04 // LOADED ONCE</div>
+      <div class="grpA abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div class="blk line abs old line" style="left:120px;top:740px;width:660px;height:170px"><i class="xh old-x" data-layout-ignore></i></div>
+      <div class="blk line abs box line" style="left:120px;top:340px;width:660px;height:520px"><i class="xh box-x" data-layout-ignore></i></div>
+      <div class="mono b abs boxl" data-text="PROJECT // CONTEXT" style="left:140px;top:354px;font-size:28px">PROJECT // CONTEXT</div>
+      <div class="blk  abs r1" style="left:150px;top:410px;width:600px;height:120px"><span class="h" style="font-size:50px;line-height:1">BRAND GUIDELINES</span><i class="xh r1-x" data-layout-ignore></i></div>
+      <div class="blk  abs r2" style="left:150px;top:560px;width:600px;height:120px"><span class="h" style="font-size:50px;line-height:1">WRITING SAMPLES</span><i class="xh r2-x" data-layout-ignore></i></div>
+      <div class="blk  abs r3" style="left:150px;top:710px;width:600px;height:120px"><span class="h" style="font-size:50px;line-height:1">RESEARCH NOTES</span><i class="xh r3-x" data-layout-ignore></i></div>
+      <div class="mono b abs rd" data-text="STATUS // READY" style="left:120px;top:900px;font-size:30px">STATUS // READY</div>
+      </div>
+      <div class="grpB abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div class="mask abs" style="left:128px;top:340px"><span class="h ln wt" style="font-size:92px;color:var(--bone)">WORKFLOW TIME</span></div>
+      <div class="mono b abs bl1" data-text="BEFORE" style="left:120px;top:490px;font-size:28px">BEFORE</div>
+      <div class="blk  abs bar1" style="left:120px;top:530px;width:660px;height:110px"><i class="xh bar1-x" data-layout-ignore></i></div>
+      <div class="dim d1" style="left:120px;top:656px;width:660px"></div>
+      <div class="mono abs d1l" data-text="100%" style="left:120px;top:692px;font-size:28px">100%</div>
+      <div class="mono b abs bl2" data-text="WITH PROJECTS" style="left:120px;top:740px;font-size:28px">WITH PROJECTS</div>
+      <div class="ghost gh"></div>
+      <div class="blk  abs bar2" style="left:120px;top:780px;width:330px;height:110px"><i class="xh bar2-x" data-layout-ignore></i></div>
+      <div class="dim d2" style="left:120px;top:906px;width:330px"></div>
+      <div class="mono abs d2l" data-text="50%" style="left:120px;top:942px;font-size:28px">50%</div>
+      <div class="dim d3" style="left:450px;top:906px;width:330px"></div>
+      <div class="mono abs d3l" data-text="−50%" style="left:450px;top:942px;font-size:28px">−50%</div>
+      <div class="blk red abs key red" style="left:120px;top:1010px;width:230px;height:220px"><span class="h" style="font-size:200px;line-height:1">½</span><i class="xh key-x" data-layout-ignore></i></div>
+      <div class="mono b abs kt1" data-text="CUT // IN HALF" style="left:390px;top:1060px;font-size:30px">CUT // IN HALF</div>
+      <div class="mono abs kt2" data-text="SOURCE // 1 USER" style="left:390px;top:1110px;font-size:28px">SOURCE // 1 USER</div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-loaded");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // carry-across: last scene's project box travels up and grows into the file list
+      tl.fromTo($(".old"), { y: 0, opacity: 1 }, { y: -400, duration: 0.6, ease: "power2.inOut" }, 0)
+        .fromTo($(".old"), { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none" }, 0.5);
+      AX.wipe(tl, $(".box"), 0.45, { dir: "y", dur: 0.6, ease: "power2.inOut" });
+      AX.type(tl, $(".boxl"), 0.7); AX.type(tl, $(".k"), 0.2);
+      AX.wipe(tl, $(".r1"), 0.5); AX.wipe(tl, $(".r2"), 1.5); AX.wipe(tl, $(".r3"), 2.7);
+      AX.type(tl, $(".rd"), 3.9);
+      // beat 2: the file list leaves upward, the measurement arrives
+      tl.fromTo($(".grpA"), { y: 0, opacity: 1 }, { y: -260, opacity: 0, duration: 0.35, ease: "power3.in" }, 5.05);
+      AX.rise(tl, $(".wt"), 5.4);
+      AX.type(tl, $(".bl1"), 5.8); AX.wipe(tl, $(".bar1"), 6.0, { dur: 0.8 });
+      AX.draw(tl, $(".d1"), 6.7); AX.type(tl, $(".d1l"), 7.0);
+      AX.type(tl, $(".bl2"), 7.2); AX.wipe(tl, $(".bar2"), 7.5, { dur: 0.7 });
+      AX.show(tl, $(".gh"), 8.1, 0.3);
+      AX.draw(tl, $(".d2"), 8.2); AX.type(tl, $(".d2l"), 8.4);
+      AX.draw(tl, $(".d3"), 8.5); AX.type(tl, $(".d3l"), 8.7);
+      AX.wipe(tl, $(".key"), 9.3, { dur: 0.5 }); AX.show(tl, $(".key-x"), 9.8);
+      AX.type(tl, $(".kt1"), 9.5); AX.type(tl, $(".kt2"), 9.7);
+      tl.set($(".grpB"), { opacity: 1 }, 0);
+
+      window.__timelines["loaded"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,41 @@
+<template>
+  <link rel="stylesheet" href="assets/axis.css" />
+  <style>
+    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+    #root { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" class="sc-hook" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="ax-stage">
+      <div class="mono k abs" data-text="SC.01 // THE CLAIM" style="left:120px;top:300px;font-size:28px">SC.01 // THE CLAIM</div>
+      <div class="blk red abs b3 red" style="left:120px;top:350px;width:270px;height:300px"><span class="h" style="font-size:280px;line-height:1">3</span><i class="xh b3-x" data-layout-ignore></i></div>
+      <div class="mono b abs t1" data-text="SUBJECT // CLAUDE" style="left:430px;top:420px;font-size:28px">SUBJECT // CLAUDE</div>
+      <div class="mono abs t2" data-text="FEATURES // 3" style="left:430px;top:466px;font-size:28px">FEATURES // 3</div>
+      <div class="mono abs t3" data-text="ONLY // 3" style="left:430px;top:512px;font-size:28px">ONLY // 3</div>
+      <div class="mask abs" style="left:128px;top:690px"><span class="h ln f" style="font-size:128px;color:var(--bone)">FEATURES.</span></div>
+      <div class="dim d1" style="left:120px;top:840px;width:660px"></div>
+      <div class="mono abs d1l" data-text="TO MASTER // 3 OF 3" style="left:120px;top:876px;font-size:28px">TO MASTER // 3 OF 3</div>
+      <div class="mask abs" style="left:128px;top:950px"><span class="h ln ts" style="font-size:94px;color:var(--bone)">TIME SAVED.</span></div>
+    </div>
+    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
+  </div>
+  <script src="assets/axis-motion.js"></script>
+  <script>
+    (() => {
+      const R = document.querySelector(".sc-hook");
+      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const tl = gsap.timeline({ paused: true });
+
+      AX.sceneIn(tl, R, 0);
+      AX.type(tl, $(".k"), 0.3);
+      AX.wipe(tl, $(".b3"), 1.4, { dur: 0.55 });
+      AX.show(tl, $(".b3-x"), 1.95);
+      AX.type(tl, $(".t1"), 1.9); AX.type(tl, $(".t2"), 2.25); AX.type(tl, $(".t3"), 2.6);
+      AX.rise(tl, $(".f"), 2.3);
+      AX.draw(tl, $(".d1"), 3.9, { dur: 0.6 }); AX.type(tl, $(".d1l"), 4.3);
+      AX.rise(tl, $(".ts"), 6.3);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
