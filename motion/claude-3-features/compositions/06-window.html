@@ -1,54 +1,59 @@
 <template>
-  <link rel="stylesheet" href="assets/axis.css" />
   <style>
-    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
-    #root { position: absolute; inset: 0; }
+/* claude-3-features: cut-paper restyle of the Axis text layer.
+ * Palette sampled from the generated plates (media/projects/claude-3-features/paper). */
+@font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "JB Mono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-Regular.ttf"); }
+@font-face { font-family: "JB Mono"; font-weight: 700; src: url("assets/fonts/JetBrainsMono-Bold.ttf"); }
+:root { --cream: #fbecd9; --char: #33373a; --teal: #4f7c78; --sand: #cbb696; --brick: #a94a35; }
+.abs { position: absolute; }
+.plate { position: absolute; inset: 0; overflow: hidden; }
+.plate img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.h { font-family: "Inter Display Axis", "Inter", sans-serif; font-weight: 900; color: var(--char);
+     letter-spacing: -0.035em; line-height: 0.92; white-space: nowrap; }
+.mono { font-family: "JB Mono", monospace; font-weight: 400; color: var(--char);
+        font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; }
+.mono.b { font-weight: 700; }
+.mono.k { font-weight: 700; color: var(--teal); }
+.mono.r { font-weight: 700; color: var(--brick); }
+.mask { overflow: hidden; padding: 0 8px 0.08em 0; }
+.ln { display: block; }
+/* a cut-paper block: flat fill, soft layered paper shadow, no outline */
+.key { background: var(--brick); color: var(--cream); display: flex; align-items: center; justify-content: center;
+       box-shadow: 0 3px 0 rgba(60, 40, 25, 0.10), 0 10px 18px rgba(60, 40, 25, 0.16); }
+.key .h { color: inherit; line-height: 1; }
+.strike { position: absolute; height: 10px; background: var(--brick); transform-origin: 0 50%;
+          box-shadow: 0 2px 4px rgba(60, 40, 25, 0.18); }
+.tabular { font-variant-numeric: tabular-nums; }
 
-    .lock { position: absolute; left: 96px; top: 676px; width: 708px; height: 288px; border: 3px solid var(--bone); }
-
+    #root { position: absolute; inset: 0; background: var(--cream); }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 70%; }
+    .txt { position: absolute; inset: 0; }
   </style>
   <div id="root" class="sc-window" data-composition-id="window" data-width="1080" data-height="1920">
-    <div class="ax-stage">
-      <div class="mono k abs" data-text="SC.06 // ONE WINDOW" style="left:120px;top:300px;font-size:28px">SC.06 // ONE WINDOW</div>
-      <div class="mask abs" style="left:128px;top:350px"><span class="h ln t" style="font-size:92px;color:var(--bone)">DROP IT ALL IN</span></div>
-      <div class="blk line abs i1 line" style="left:120px;top:470px;width:236px;height:130px"><span class="h" style="font-size:36px;line-height:1">CODEBASE</span><i class="xh i1-x" data-layout-ignore></i></div>
-      <div class="blk line abs i2 line" style="left:386px;top:470px;width:236px;height:130px"><span class="h" style="font-size:32px;line-height:1">MANUSCRIPT</span><i class="xh i2-x" data-layout-ignore></i></div>
-      <div class="blk line abs i3 line" style="left:652px;top:470px;width:236px;height:130px"><span class="h" style="font-size:36px;line-height:1">MEETING<br>NOTES</span><i class="xh i3-x" data-layout-ignore></i></div>
-      <div class="vrule v1" style="left:237px;top:600px;height:40px"></div>
-      <div class="vrule v2" style="left:503px;top:600px;height:40px"></div>
-      <div class="vrule v3" style="left:769px;top:600px;height:40px"></div>
-      <div class="hrule bus" style="left:238px;top:639px;width:532px"></div>
-      <div class="vrule v4" style="left:449px;top:640px;height:44px"></div>
-      <div class="arrow-d a4" style="left:437px;top:676px"></div>
-      <div class="blk red abs hub" style="left:120px;top:700px;width:660px;height:240px;flex-direction:column"><span class="h tabular" style="font-size:150px;line-height:1">200,000</span><span class="mono b" style="font-size:28px;color:var(--bone);margin-top:14px">TOKENS // 1 CONVERSATION</span><i class="xh" data-layout-ignore></i></div>
-      <div class="lock lk"></div>
-      <div class="vrule v5" style="left:449px;top:964px;height:30px"></div>
-      <div class="arrow-d a5" style="left:437px;top:990px"></div>
-      <div class="blk  abs o" style="left:120px;top:1014px;width:660px;height:104px"><span class="h" style="font-size:48px;line-height:1">SPECIFIC ANSWERS</span><i class="xh o-x" data-layout-ignore></i></div>
-      <div class="mono b abs s1" data-text="SPLITS // 0" style="left:120px;top:1150px;font-size:30px">SPLITS // 0</div>
-      <div class="mono b abs s2" data-text="THREAD // INTACT" style="left:120px;top:1196px;font-size:30px">THREAD // INTACT</div>
+    <div class="plate" data-layout-ignore><div class="cam"><img src="assets/paper/06-window.jpg" alt="" style="top:0px" /></div></div>
+    <div class="txt" data-hold>
+      <div class="mono k abs kk" style="left:120px;top:312px">ONE WINDOW</div>
+      <div class="mask abs" style="left:124px;top:368px"><span class="h ln l1" style="font-size:86px;color:var(--char)">DROP IT ALL IN.</span></div>
+      <div class="mono b abs g2" style="left:120px;top:473px">CODEBASE // MANUSCRIPT // NOTES</div>
+      <div class="mono r abs g3" style="left:120px;top:519px">SPLITS // 0</div>
+      <div class="mono b abs g4" style="left:120px;top:565px">THREAD // INTACT</div>
     </div>
   </div>
   <script src="assets/axis-motion.js"></script>
   <script>
     (() => {
       const R = document.querySelector(".sc-window");
-      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const $ = (s) => R.querySelector(s);
       const tl = gsap.timeline({ paused: true });
-
-      // carry-across: the token block from the last scene stays put and becomes the window
-      AX.type(tl, $(".k"), 0.2); AX.rise(tl, $(".t"), 0.5);
-      AX.wipe(tl, $(".i1"), 1.8); AX.show(tl, $(".i1-x"), 2.3);
-      AX.wipe(tl, $(".i2"), 3.0); AX.show(tl, $(".i2-x"), 3.5);
-      AX.wipe(tl, $(".i3"), 4.6); AX.show(tl, $(".i3-x"), 5.1);
-      AX.draw(tl, [$(".v1"), $(".v2"), $(".v3")], 5.2, { axis: "y", dur: 0.25, stagger: 0.05 });
-      AX.draw(tl, $(".bus"), 5.45, { dur: 0.35 });
-      AX.draw(tl, $(".v4"), 5.8, { axis: "y", dur: 0.2 }); AX.show(tl, $(".a4"), 5.95, 0.1);
-      AX.draw(tl, $(".v5"), 6.2, { axis: "y", dur: 0.2 }); AX.show(tl, $(".a5"), 6.35, 0.1);
-      AX.wipe(tl, $(".o"), 6.4); AX.show(tl, $(".o-x"), 6.9);
-      AX.wipe(tl, $(".lk"), 8.2, { dur: 0.7, ease: "power2.inOut" });
-      AX.type(tl, $(".s1"), 9.5); AX.type(tl, $(".s2"), 11.1);
-
+      tl.fromTo($(".cam"), { scale: 1.0 }, { scale: 1.045, duration: 13.4, ease: "none" }, 0);
+      tl.fromTo($(".plate"), { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+      AX.wipe(tl, $(".kk"), 0.96, { dur: 0.5 });
+      AX.rise(tl, $(".l1"), 1.77);
+      AX.wipe(tl, $(".g2"), 3.70, { dur: 0.45 });
+      AX.wipe(tl, $(".g3"), 4.82, { dur: 0.45 });
+      AX.wipe(tl, $(".g4"), 5.95, { dur: 0.45 });
+      tl.fromTo($(".txt"), { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, 13.08);
       window.__timelines["window"] = tl;
     })();
   </script>

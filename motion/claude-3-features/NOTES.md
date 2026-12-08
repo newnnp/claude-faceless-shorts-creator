@@ -1,10 +1,10 @@
 # Notes
 
-- 2026-12-08: the storyboard was rebuilt with the motion-design skill as a live HyperFrames composition. It replaces
-  the earlier Pillow renderer's storyboard (`output/claude-3-features/storyboard.png`).
-- `npx --yes hyperframes@0.10.21 check`: 0 errors. 3 craft warnings are accepted and flagged to the owner:
-  first_frame_empty (Axis logo intro), line_unread (outro 2 s < 2.4 s), film_silent (voice added later).
-- The critic pass fixed a placeholder stamp that read as a layout bug (now off), touching step blocks in SC.11,
-  and a heavy strike in SC.03.
-- Storyboard: `boards/storyboard.html` (+ `boards/storyboard.png` for chat), `STORYBOARD.md`.
+- 2026-12-08: restyled to cut-paper (see DIRECTION.md). Dropped the logo intro/outro and watermark
+  (scenes 0 and 13, ground grid, wm), so the film is 12 scenes / 106.0 s and starts on the hook.
+- `npx --yes hyperframes@0.10.21 check`: 0 errors; 1 accepted warning, film_silent (voice comes later
+  via tools/gen_voice.py).
+- Storyboard: `boards/storyboard.html` (+ `boards/storyboard.png`), `STORYBOARD.md`.
+- Plates in `assets/paper/*.jpg` are 1080×1920 crops of the committed PNGs; 01 and 05 are shifted
+  down 90 px (top band filled from the plate's own empty paper) so the text clears the art.
 - Draft render once approved: `npx --yes hyperframes@0.10.21 render --quality looks --fps 30 --output renders/v1-draft.mp4`

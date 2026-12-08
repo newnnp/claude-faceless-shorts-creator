@@ -1,33 +1,56 @@
 <template>
-  <link rel="stylesheet" href="assets/axis.css" />
   <style>
-    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
-    #root { position: absolute; inset: 0; }
+/* claude-3-features: cut-paper restyle of the Axis text layer.
+ * Palette sampled from the generated plates (media/projects/claude-3-features/paper). */
+@font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "JB Mono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-Regular.ttf"); }
+@font-face { font-family: "JB Mono"; font-weight: 700; src: url("assets/fonts/JetBrainsMono-Bold.ttf"); }
+:root { --cream: #fbecd9; --char: #33373a; --teal: #4f7c78; --sand: #cbb696; --brick: #a94a35; }
+.abs { position: absolute; }
+.plate { position: absolute; inset: 0; overflow: hidden; }
+.plate img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.h { font-family: "Inter Display Axis", "Inter", sans-serif; font-weight: 900; color: var(--char);
+     letter-spacing: -0.035em; line-height: 0.92; white-space: nowrap; }
+.mono { font-family: "JB Mono", monospace; font-weight: 400; color: var(--char);
+        font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; }
+.mono.b { font-weight: 700; }
+.mono.k { font-weight: 700; color: var(--teal); }
+.mono.r { font-weight: 700; color: var(--brick); }
+.mask { overflow: hidden; padding: 0 8px 0.08em 0; }
+.ln { display: block; }
+/* a cut-paper block: flat fill, soft layered paper shadow, no outline */
+.key { background: var(--brick); color: var(--cream); display: flex; align-items: center; justify-content: center;
+       box-shadow: 0 3px 0 rgba(60, 40, 25, 0.10), 0 10px 18px rgba(60, 40, 25, 0.16); }
+.key .h { color: inherit; line-height: 1; }
+.strike { position: absolute; height: 10px; background: var(--brick); transform-origin: 0 50%;
+          box-shadow: 0 2px 4px rgba(60, 40, 25, 0.18); }
+.tabular { font-variant-numeric: tabular-nums; }
 
+    #root { position: absolute; inset: 0; background: var(--cream); }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 70%; }
+    .txt { position: absolute; inset: 0; }
   </style>
   <div id="root" class="sc-payoff" data-composition-id="payoff" data-width="1080" data-height="1920">
-    <div class="ax-stage">
-      <div class="mono k abs" data-text="SC.12 // THE DIFFERENCE" style="left:120px;top:300px;font-size:28px">SC.12 // THE DIFFERENCE</div>
-      <div class="mask abs" style="left:128px;top:470px"><span class="h ln u" style="font-size:136px;color:var(--bone)">USING AI</span></div>
-      <div class="blk red abs ne red" style="left:120px;top:660px;width:220px;height:190px"><span class="h" style="font-size:200px;line-height:1">≠</span><i class="xh ne-x" data-layout-ignore></i></div>
-      <div class="mask abs" style="left:128px;top:900px"><span class="h ln s" style="font-size:96px;color:var(--bone)">SAVING TIME</span></div>
-      <div class="dim d" style="left:120px;top:1040px;width:660px"></div>
-      <div class="mono abs dl" data-text="THE DIFFERENCE" style="left:120px;top:1076px;font-size:28px">THE DIFFERENCE</div>
+    <div class="plate" data-layout-ignore><div class="cam"><img src="assets/paper/12-payoff.jpg" alt="" style="top:0px" /></div></div>
+    <div class="txt" data-hold>
+      <div class="mono k abs kk" style="left:120px;top:312px">THE DIFFERENCE</div>
+      <div class="mask abs" style="left:124px;top:368px"><span class="h ln l1" style="font-size:120px;color:var(--char)">USING AI</span></div>
+      <div class="key abs k2" style="left:120px;top:504px;width:200px;height:170px"><span class="h tabular kv2" style="font-size:170px">≠</span></div>
+      <div class="mask abs" style="left:124px;top:704px"><span class="h ln l3" style="font-size:100px;color:var(--char)">SAVING TIME.</span></div>
     </div>
   </div>
   <script src="assets/axis-motion.js"></script>
   <script>
     (() => {
       const R = document.querySelector(".sc-payoff");
-      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const $ = (s) => R.querySelector(s);
       const tl = gsap.timeline({ paused: true });
-
-      AX.type(tl, $(".k"), 0.0, { dur: 0.4 });
-      AX.rise(tl, $(".u"), 1.4);
-      AX.wipe(tl, $(".ne"), 2.6, { dur: 0.45 }); AX.show(tl, $(".ne-x"), 3.05);
-      AX.rise(tl, $(".s"), 3.1);
-      AX.draw(tl, $(".d"), 3.7, { dur: 0.6 }); AX.type(tl, $(".dl"), 4.0);
-
+      tl.fromTo($(".cam"), { scale: 1.0 }, { scale: 1.045, duration: 5.8, ease: "none" }, 0);
+      tl.fromTo($(".plate"), { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+      AX.wipe(tl, $(".kk"), 0.41, { dur: 0.5 });
+      AX.rise(tl, $(".l1"), 0.75);
+      AX.drop(tl, $(".k2"), 1.57, { from: -60 });
+      AX.rise(tl, $(".l3"), 2.66);
       window.__timelines["payoff"] = tl;
     })();
   </script>

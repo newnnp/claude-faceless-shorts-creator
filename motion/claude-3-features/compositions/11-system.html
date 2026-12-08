@@ -1,49 +1,59 @@
 <template>
-  <link rel="stylesheet" href="assets/axis.css" />
   <style>
-    @font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
-    #root { position: absolute; inset: 0; }
+/* claude-3-features: cut-paper restyle of the Axis text layer.
+ * Palette sampled from the generated plates (media/projects/claude-3-features/paper). */
+@font-face { font-family: "Inter Display Axis"; font-weight: 900; src: url("assets/fonts/InterDisplay-Black.otf"); }
+@font-face { font-family: "JB Mono"; font-weight: 400; src: url("assets/fonts/JetBrainsMono-Regular.ttf"); }
+@font-face { font-family: "JB Mono"; font-weight: 700; src: url("assets/fonts/JetBrainsMono-Bold.ttf"); }
+:root { --cream: #fbecd9; --char: #33373a; --teal: #4f7c78; --sand: #cbb696; --brick: #a94a35; }
+.abs { position: absolute; }
+.plate { position: absolute; inset: 0; overflow: hidden; }
+.plate img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.h { font-family: "Inter Display Axis", "Inter", sans-serif; font-weight: 900; color: var(--char);
+     letter-spacing: -0.035em; line-height: 0.92; white-space: nowrap; }
+.mono { font-family: "JB Mono", monospace; font-weight: 400; color: var(--char);
+        font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; }
+.mono.b { font-weight: 700; }
+.mono.k { font-weight: 700; color: var(--teal); }
+.mono.r { font-weight: 700; color: var(--brick); }
+.mask { overflow: hidden; padding: 0 8px 0.08em 0; }
+.ln { display: block; }
+/* a cut-paper block: flat fill, soft layered paper shadow, no outline */
+.key { background: var(--brick); color: var(--cream); display: flex; align-items: center; justify-content: center;
+       box-shadow: 0 3px 0 rgba(60, 40, 25, 0.10), 0 10px 18px rgba(60, 40, 25, 0.16); }
+.key .h { color: inherit; line-height: 1; }
+.strike { position: absolute; height: 10px; background: var(--brick); transform-origin: 0 50%;
+          box-shadow: 0 2px 4px rgba(60, 40, 25, 0.18); }
+.tabular { font-variant-numeric: tabular-nums; }
 
+    #root { position: absolute; inset: 0; background: var(--cream); }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 70%; }
+    .txt { position: absolute; inset: 0; }
   </style>
   <div id="root" class="sc-system" data-composition-id="system" data-width="1080" data-height="1920">
-    <div class="ax-stage">
-      <div class="mono k abs" data-text="SC.11 // THE SYSTEM" style="left:120px;top:300px;font-size:28px">SC.11 // THE SYSTEM</div>
-      <div class="mask abs" style="left:128px;top:350px"><span class="h ln t" style="font-size:132px;color:var(--bone)">3 STEPS</span></div>
-      <div class="blk  abs e1" style="left:120px;top:520px;width:196px;height:250px"><span class="h" style="font-size:34px;line-height:1">UPLOAD<br>CONTEXT</span><i class="xh e1-x" data-layout-ignore></i></div>
-      <div class="blk  abs e2" style="left:352px;top:520px;width:196px;height:250px"><span class="h" style="font-size:29px;line-height:1">FEED<br>DOCUMENTS</span><i class="xh e2-x" data-layout-ignore></i></div>
-      <div class="blk red abs e3 red" style="left:584px;top:520px;width:196px;height:250px"><span class="h" style="font-size:36px;line-height:1">AUTO-<br>MATE<br>REPEATS</span><i class="xh e3-x" data-layout-ignore></i></div>
-      <div class="vrule c1" style="left:217px;top:770px;height:80px"></div>
-      <div class="vrule c2" style="left:449px;top:770px;height:80px"></div>
-      <div class="vrule c3" style="left:681px;top:770px;height:80px"></div>
-      <div class="hrule ax" style="left:120px;top:849px;width:650px"></div>
-      <div class="arrow-r axh" style="left:768px;top:837px"></div>
-      <div class="mono b abs n1" data-text="01" style="left:200px;top:880px;font-size:30px">01</div>
-      <div class="mono b abs n2" data-text="02" style="left:432px;top:880px;font-size:30px">02</div>
-      <div class="mono b abs n3" data-text="03" style="left:664px;top:880px;font-size:30px">03</div>
-      <div class="mono abs g1" data-text="ONCE" style="left:184px;top:926px;font-size:28px">ONCE</div>
-      <div class="mono abs g2" data-text="REAL DOCS" style="left:375px;top:926px;font-size:28px">REAL DOCS</div>
-      <div class="mono abs g3" data-text="REPEATED" style="left:614px;top:926px;font-size:28px">REPEATED</div>
-      <div class="mono b abs rp" data-text="RUNS // ON REPEAT" style="left:120px;top:1050px;font-size:34px">RUNS // ON REPEAT</div>
+    <div class="plate" data-layout-ignore><div class="cam"><img src="assets/paper/11-system.jpg" alt="" style="top:0px" /></div></div>
+    <div class="txt" data-hold>
+      <div class="mono k abs kk" style="left:120px;top:312px">THE SYSTEM</div>
+      <div class="mask abs" style="left:124px;top:368px"><span class="h ln l1" style="font-size:120px;color:var(--char)">3 STEPS</span></div>
+      <div class="mono b abs g2" style="left:120px;top:504px">01 // UPLOAD CONTEXT ONCE</div>
+      <div class="mono b abs g3" style="left:120px;top:550px">02 // FEED REAL DOCUMENTS</div>
+      <div class="mono r abs g4" style="left:120px;top:596px">03 // AUTOMATE REPEATS</div>
     </div>
-    <div class="ax-scan abs" data-layout-ignore style="left:0;top:0;width:1080px;height:3px;background:var(--bone)"></div>
   </div>
   <script src="assets/axis-motion.js"></script>
   <script>
     (() => {
       const R = document.querySelector(".sc-system");
-      const $ = (s) => R.querySelector(s), $$ = (s) => R.querySelectorAll(s);
+      const $ = (s) => R.querySelector(s);
       const tl = gsap.timeline({ paused: true });
-
-      AX.sceneIn(tl, R, 0);
-      AX.type(tl, $(".k"), 0.15);
-      AX.draw(tl, $(".ax"), 0.2, { dur: 0.7, ease: "power2.inOut" }); AX.show(tl, $(".axh"), 0.85, 0.1);
-      AX.rise(tl, $(".t"), 0.35);
-      AX.drop(tl, $(".e1"), 0.4); AX.draw(tl, $(".c1"), 0.8, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n1"), 0.9); AX.type(tl, $(".g1"), 1.0);
-      AX.drop(tl, $(".e2"), 1.5); AX.draw(tl, $(".c2"), 1.9, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n2"), 2.0); AX.type(tl, $(".g2"), 2.1);
-      AX.drop(tl, $(".e3"), 3.1); AX.draw(tl, $(".c3"), 3.5, { axis: "y", dur: 0.25 }); AX.type(tl, $(".n3"), 3.6); AX.type(tl, $(".g3"), 3.7);
-      AX.show(tl, [$(".e1-x"), $(".e2-x"), $(".e3-x")], 3.9);
-      AX.type(tl, $(".rp"), 4.5);
-
+      tl.fromTo($(".cam"), { scale: 1.0 }, { scale: 1.045, duration: 6.2, ease: "none" }, 0);
+      tl.fromTo($(".plate"), { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+      AX.wipe(tl, $(".kk"), 0.45, { dur: 0.5 });
+      AX.rise(tl, $(".l1"), 0.82);
+      AX.wipe(tl, $(".g2"), 1.71, { dur: 0.45 });
+      AX.wipe(tl, $(".g3"), 2.23, { dur: 0.45 });
+      AX.wipe(tl, $(".g4"), 2.75, { dur: 0.45 });
+      tl.fromTo($(".txt"), { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, 5.88);
       window.__timelines["system"] = tl;
     })();
   </script>
