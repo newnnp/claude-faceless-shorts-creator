@@ -1,0 +1,18 @@
+{
+  "style": "in flat 2D cut-paper illustration style. Bauhaus-inspired geometric shapes, Isotype-style faceless figures, built from layered sheets of matte craft paper with visible fibres, crisp cut edges and soft layered paper shadows between each layer. Shallow relief, handmade paper-craft feel, simple geometric forms, no outlines, no gradients. Palette: warm cream background, muted teal, charcoal, sand and soft grey, with one small brick-red accent. Warm cream-orange used only as a single glowing highlight. Muted teal mountains and charcoal building or crane silhouettes in the background where it fits. Calm, quiet, minimal mood with generous empty space. Vertical 9:16. No text, no logos, no watermarks, no faces.",
+  "layout_note": "Keep the top third of the frame as empty cream paper (headline sits there). Subject in the lower two thirds.",
+  "beats": [
+    {"id": "01-hook",     "subject": "A single faceless figure standing before three tall geometric paper pillars of different heights, the middle pillar topped with one small brick-red square, a glowing cream-orange sun disc low behind them"},
+    {"id": "02-problem",  "subject": "A faceless figure at a desk dropping a small paper card into a round charcoal hole, a single answer card floating back out, the figure walking away along a short flat path; a repeating loop going nowhere"},
+    {"id": "03-projects", "subject": "A tall sand-coloured paper box like a filing cabinet with stacked paper files inside, a faceless figure placing one more file in; the box has one brick-red tab"},
+    {"id": "04-loaded",   "subject": "The same filing box opened, three neat stacks of paper sheets (guidelines, samples, notes as plain shapes) sitting ready on shelves, a faceless figure relaxed beside it, a soft cream-orange glow from inside the box"},
+    {"id": "05-context",  "subject": "One enormous stack of paper pages rising like a tower, a tiny faceless figure at its base for scale, one brick-red bookmark strip near the top"},
+    {"id": "06-window",   "subject": "A long continuous unbroken paper ribbon threading through a codebase block, a manuscript and a pile of notes, carried by a faceless figure without breaking"},
+    {"id": "07-api",      "subject": "Charcoal crane and factory silhouettes in front of muted teal mountains, a thin paper pipeline running from the cloud-like teal shape down into the buildings, one small brick-red valve"},
+    {"id": "08-revenue",  "subject": "A large paper circle split into two halves, a stream of small paper blocks flowing from it into two charcoal cloud-shaped buildings, faceless workers on a conveyor belt"},
+    {"id": "09-leverage", "subject": "A long paper lever on a triangular fulcrum, a small faceless figure on one end lifting a huge stack of blocks on the other end, one brick-red block on top"},
+    {"id": "10-shift",    "subject": "A faceless figure turning away from a single small question card and stepping toward a set of interlocking geometric paper gears"},
+    {"id": "11-system",   "subject": "Three geometric paper stations in a row connected by a conveyor: an upload tray, a document feeder, a rotating machine; tiny paper sheets moving along it, one brick-red sheet"},
+    {"id": "12-payoff",   "subject": "A faceless figure sitting calmly on a hill under a glowing cream-orange sun, a small working paper machine humming beside them, teal mountains and a charcoal crane far behind"}
+  ]
+}
