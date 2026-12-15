@@ -181,3 +181,14 @@ Follow for more book breakdowns like this.
 2. **Outro:** keep the spoken "Follow for more book breakdowns like this." line, with no CTA graphic. It is a
    deliberate exception to the repo's no-CTA-outro rule.
 3. **Engine:** build in the repo's Remotion pipeline (`/make-short`), with gen_voice captions and the SFX library.
+
+## Audio (generated 2026-12-15)
+
+- **VO:** ElevenLabs, voice Liam (`TX3LPaxmHKxFdv7VOQHJ`), model eleven_v4, full script verbatim in one take.
+  Chosen take B (82.5 s): its slightly longer section pauses (up to 0.8 s) give clean scene changes.
+  Saved as `media/projects/short-13-dip/vo-liam-take-b.mp3`. The runtime is ~84 s, not 98: every scene time above
+  is re-timed to the real word times before the build.
+- **BGM:** Suno v6.1 instrumental "The Dip (bed)", 93.6 s, 90 BPM, A# major. Soft felt piano + warm pads, steady,
+  no lead melody; Suno's listen check rated it 9/10 under voice. Saved as
+  `media/projects/short-13-dip/bgm-the-dip-bed.mp3` (Suno song fdba9721-c547-4b39-921f-2b039d7935ce).
+  Mix: bed at about -13 dB, ducked under the VO, 0.8 s fade-in, 3 s fade-out, master -14 LUFS.
