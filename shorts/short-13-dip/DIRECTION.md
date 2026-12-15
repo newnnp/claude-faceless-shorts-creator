@@ -4,7 +4,7 @@ Owner: you. Source: the VO script you supplied (verbatim below). Deliverable: 1 
 ~95–100 s (VO-led), with voice + SFX, for Shorts / Reels / TikTok.
 Pace: the VO drives timing. Text holds follow craft rules (about 0.2 s/word + 0.3 s, min 0.75 s).
 Music: optional calm bed under the VO (repo `mix_music.py`), ducked to the voice.
-Status: **scene draft only**, nothing built yet. Timings are estimates at ~2.7 words/s and get replaced by the
+Status: **scene draft, decisions confirmed**, nothing built yet. Timings are estimates at ~2.7 words/s and get replaced by the
 real ElevenLabs word times (`gen_voice.py`) before any build.
 
 ## 1. Facts and copy (never invent)
@@ -149,7 +149,7 @@ VO: "Quit the things that go nowhere. Stay on the things that are hard on the wa
 VO: "Follow for more book breakdowns like this."
 - The split collapses back to the single Dip curve. The dot slides back to the bottom of the sag, and
   **QUIT or STICK?** returns: the **exact frame 0 composition**, so the loop is seamless.
-- No end card or CTA graphic. The VO line carries the follow ask (see open question 2).
+- No end card or CTA graphic. The VO line carries the follow ask (see Decisions).
 
 ## 7. QA (before you see a render)
 
@@ -175,11 +175,9 @@ So don't ask "should I quit?" Ask "is this a Dip, can I win here, and who gets f
 Quit the things that go nowhere. Stay on the things that are hard on the way to great.
 Follow for more book breakdowns like this.
 
-## Open questions
+## Decisions (confirmed by you)
 
-1. **Length:** this VO runs ~98 s, and the house spec is 38–42 s. Keep it full length, or trim to ~45 s?
-   A trim would keep the 3 tests at one line each.
-2. **Outro:** the repo rule is "no CTA outros". Keep the spoken "Follow for more…" line (no graphic, as drafted),
-   or cut it?
-3. **Engine:** build in HyperFrames (motion-design skill), or in the repo's Remotion pipeline (`/make-short`)?
-   Remotion reuses gen_voice captions and the SFX library directly.
+1. **Length:** keep the full script, ~98 s. The 38–42 s house spec does not apply to this short.
+2. **Outro:** keep the spoken "Follow for more book breakdowns like this." line, with no CTA graphic. It is a
+   deliberate exception to the repo's no-CTA-outro rule.
+3. **Engine:** build in the repo's Remotion pipeline (`/make-short`), with gen_voice captions and the SFX library.
