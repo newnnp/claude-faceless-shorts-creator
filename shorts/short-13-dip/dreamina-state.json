@@ -1,0 +1,33 @@
+{
+  "canvasId": "70e7cb3c-3492-43ec-9987-5dcf35bdc0d0",
+  "webUrl": "https://dreamina.capcut.com/ai-tool/ai-canvas/70e7cb3c-3492-43ec-9987-5dcf35bdc0d0",
+  "items": {
+    "style": {
+      "nodeId": "node_zq1fddpw3n"
+    },
+    "s1-hook-book": {
+      "nodeId": "node_x2mk80e8s2",
+      "duration": 10
+    },
+    "s2-strategy": {
+      "nodeId": "node_4z6bh8xckn",
+      "duration": 10
+    },
+    "s3-dip-deadend": {
+      "nodeId": "node_px3mdzmqhq",
+      "duration": 18
+    },
+    "s4-niche-10x": {
+      "nodeId": "node_f3n0fccfv0",
+      "duration": 16
+    },
+    "s5-filter-moat": {
+      "nodeId": "node_17et31ay8q",
+      "duration": 15
+    },
+    "s6-questions-loop": {
+      "nodeId": "node_a9btbfh9z2",
+      "duration": 16
+    }
+  }
+}
