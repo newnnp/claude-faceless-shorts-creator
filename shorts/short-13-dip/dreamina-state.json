@@ -29,5 +29,72 @@
       "nodeId": "node_a9btbfh9z2",
       "duration": 16
     }
+  },
+  "storyboard": {
+    "02-book": {
+      "nodeId": "node_wa0y9a1x4m",
+      "submitId": "94d92e35-10a3-4645-b981-aaee814251f4",
+      "resourceId": "7e8d1b55-e695-41ae-9a42-ad1f83d113f3"
+    },
+    "03-quit-fail": {
+      "nodeId": "node_p4gz454ash",
+      "submitId": "f7d51589-358f-45d0-9d0f-555393428424",
+      "resourceId": "cb8ef256-8e1c-4cb2-b5d2-7eaf83caa2e3"
+    },
+    "04-strategy": {
+      "nodeId": "node_ygfj16saf4",
+      "submitId": "c52db65c-d70b-4586-a682-15d9279d923e",
+      "resourceId": "52c412de-2441-4849-b92a-fe23c91e4c1e"
+    },
+    "05-test1-choice": {
+      "nodeId": "node_jdpt4739cq",
+      "submitId": "ccdc34b1-f709-41e9-aae3-1940ebf767b3",
+      "resourceId": "2efc1b7f-6212-439b-ba49-4b60124ff8a6"
+    },
+    "06-the-dip": {
+      "nodeId": "node_wxh8pqbp3y",
+      "submitId": "75f087da-5a69-4b61-b005-a21c2e6d14ee",
+      "resourceId": "1da32f72-ebff-4752-bea6-21e1c503cca8"
+    },
+    "07-dead-end": {
+      "nodeId": "node_kdtn1hg6f9",
+      "submitId": "42d4edf2-f3bb-4482-8710-fd98863b1eef",
+      "resourceId": "1e36b2fa-5b03-4d41-bd89-0e242cec3241"
+    },
+    "08-keep-or-walk": {
+      "nodeId": "node_pfrj4c1wnk",
+      "submitId": "7b33dfb7-954b-4a0f-b515-7ee7b4164e22",
+      "resourceId": "35c6a797-80f5-401c-9ce5-82091f533ad2"
+    },
+    "09-test2-corner": {
+      "nodeId": "node_k5rjyy6wdm",
+      "submitId": "0007ef1d-6c89-47f2-bdd4-f0b0b17ad954",
+      "resourceId": "5bb4ce3d-ad16-42b8-bac5-d00b3a24facd"
+    },
+    "10-ten-times": {
+      "nodeId": "node_s9p6qpjnkm",
+      "submitId": "7c3aa8a6-0e60-42c7-bbb2-654e7024ddf4",
+      "resourceId": "6e887450-b0e2-4e5e-9031-b25aab656380"
+    },
+    "11-test3-filter": {
+      "nodeId": "node_ga0d8rdkd4",
+      "submitId": "c6af23fe-3f1a-4845-a62d-970ace044643",
+      "resourceId": "b2c54c81-6435-40ed-b437-87d4af6409a5"
+    },
+    "12-moat": {
+      "nodeId": "node_4wvbq6ryk8",
+      "submitId": "92b5009d-f198-4186-9194-189bde71b7c4",
+      "resourceId": "ed9b238c-5ea4-4f83-81c3-e8ce3c92fb9b"
+    },
+    "13-three-questions": {
+      "nodeId": "node_t31sewqr9p",
+      "submitId": "dac75d6d-776c-495f-b58e-66d1e47ba1f1",
+      "resourceId": "5280113d-02f6-4d77-9867-4932d1efea29"
+    },
+    "14-quit-stay": {
+      "nodeId": "node_f50tbkydn4",
+      "submitId": "ddf6738f-2ac7-4da0-aeca-f5c50d793592",
+      "resourceId": "35ede25e-2466-49f5-bf3b-3f6372a77da8"
+    }
   }
 }
