@@ -8,6 +8,30 @@
   "transparent": false
  },
  {
+  "id": "ChannelAvatar",
+  "durationInSeconds": 1,
+  "fps": 30,
+  "width": 1080,
+  "height": 1080,
+  "transparent": false
+ },
+ {
+  "id": "ChannelBanner",
+  "durationInSeconds": 1,
+  "fps": 30,
+  "width": 2560,
+  "height": 1440,
+  "transparent": false
+ },
+ {
+  "id": "Short1Chess",
+  "durationInSeconds": 42,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
   "id": "Short10Fees",
   "durationInSeconds": 42,
   "fps": 30,
@@ -25,14 +49,6 @@
  },
  {
   "id": "Short12Orbit",
-  "durationInSeconds": 42,
-  "fps": 30,
-  "width": 1080,
-  "height": 1920,
-  "transparent": false
- },
- {
-  "id": "Short1Chess",
   "durationInSeconds": 42,
   "fps": 30,
   "width": 1080,

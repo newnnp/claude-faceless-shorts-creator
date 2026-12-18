@@ -28,6 +28,7 @@ ai-shorts/        generative shorts: + character.json (LOCKED reference), shot s
 vox-shorts/       collage shorts: + DESIGN.md (the visual language — read before any vox work)
 brand.md          the style contract every skill reads (palette, motion, safe areas, SFX taste)
 IDEAS.md          the TSX-shorts idea bank + niche ranking
+channel-kit/      social-account setup: name, bios, avatar + banner PNGs, first-post order
 .claude/skills/   make-short, make-ai-short, make-vox, vidtsx-2d-generator, suggest-sfx
 ```
 
