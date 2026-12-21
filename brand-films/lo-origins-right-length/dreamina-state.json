@@ -1,0 +1,71 @@
+{
+  "canvasId": "57b28633-b422-43da-9d94-b0a2ec2833ee",
+  "webUrl": "https://dreamina.capcut.com/ai-tool/ai-canvas/57b28633-b422-43da-9d94-b0a2ec2833ee",
+  "grade": "Cinematic still from a luxury brand film, 16:9, shot on large-format cinema camera, crushed deep blacks, warm bronze highlights, obsidian and bone-white palette, low-key gallery lighting, quiet and restrained, shallow depth of field, fine film grain, no text, no watermark.",
+  "key": {
+    "nodeId": "node_xdjep42haq",
+    "submitId": "15fa4bb6-132f-46c9-b135-31025f820b53"
+  },
+  "frames": {
+    "1a-one-idea": {
+      "nodeId": "node_6g9w4vqebr",
+      "submitId": "edf4a3e8-9166-4764-bec4-0b9a24a8f5fe",
+      "resourceId": "4db8fbf1-6fea-4245-9960-7838c5c96319"
+    },
+    "2a-gears-macro": {
+      "nodeId": "node_yx0v720kv1",
+      "submitId": "a1efb69e-fd34-4443-8699-589bc49e0c42",
+      "resourceId": "554f5d9b-cf3d-4ea9-b789-1e4a8a722bd2"
+    },
+    "2b-dial-plate": {
+      "nodeId": "node_7hjm4tq682",
+      "submitId": "5b042371-e465-426f-8c29-e3ba46787049",
+      "resourceId": "c8dd4a28-74ad-4a8d-ab31-7d6c030d6561"
+    },
+    "3a-box-lid": {
+      "nodeId": "node_ymcmtp6kct",
+      "submitId": "1b84b575-f917-4615-a40f-af78400b1763",
+      "resourceId": "a85f5b5e-69a1-400d-9303-16e485f8987c"
+    },
+    "3b-glint": {
+      "nodeId": "node_48m2sh5fvr",
+      "submitId": "fa3c2eab-6446-4ec0-813d-33e2eb4c15ad",
+      "resourceId": "296b96a7-c48c-439d-bf9c-834e1dafb7eb"
+    },
+    "4a-window-dusk": {
+      "nodeId": "node_bt09scpk1r",
+      "submitId": "1899e480-f19c-407b-8a19-9493a39abe44",
+      "resourceId": "81b1515a-287a-4f9a-ae65-5d9ba24f4d2a"
+    },
+    "4b-the-nod": {
+      "nodeId": "node_12zwmrhq38",
+      "submitId": "f67c43fc-b771-42e9-96ee-2c49bdf06a91",
+      "resourceId": "5c09b8b6-f8ac-421d-a045-abc411e9c685"
+    },
+    "5a-resin-print": {
+      "nodeId": "node_j71cqqrfga",
+      "submitId": "44ab5a2e-924d-4870-a3a1-4d3a8a5e02a4",
+      "resourceId": "36c2cfcb-f333-49f2-a6af-5e0d5bbfd92e"
+    },
+    "5b-hands-finish": {
+      "nodeId": "node_ja8hth7d6n",
+      "submitId": "716266b6-7442-4bb1-b81d-1ccb29342742",
+      "resourceId": "6ee5d191-a95b-45d9-a8f1-0ce8257420d5"
+    },
+    "5c-sketches": {
+      "nodeId": "node_j23gewys6k",
+      "submitId": "b5896acb-a9eb-49be-9c00-c3ffdff014f1",
+      "resourceId": "8680c758-97c4-4a0a-afb4-3fa4867b9fbf"
+    },
+    "6b-end-card": {
+      "nodeId": "node_5m77f94cb9",
+      "submitId": "6126d6f8-de88-4604-9fb6-758f555449c9",
+      "resourceId": "8c93664e-4d2f-4f6d-b1d6-24a58c8e05b5"
+    },
+    "1a-one-idea-v2": {
+      "nodeId": "node_880xrr8g7n",
+      "submitId": "9dfcf381-97c2-4e45-91bb-3f7b5c853950",
+      "resourceId": "4ff4026d-54ba-4372-abac-1d62077effd0"
+    }
+  }
+}
